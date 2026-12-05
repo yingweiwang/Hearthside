@@ -1,6 +1,2603 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "hearthside.alias.clear": {
+    "extractionState": "manual",
+    "localizations": {
+      "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ps": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "si": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        },
+      "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear private name"
+          }
+        }
+    }
+    },
+    "hearthside.alias.edit": {
+    "extractionState": "manual",
+    "localizations": {
+      "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ps": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "si": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+      "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+    }
+    },
+    "hearthside.alias.name_in_group": {
+    "extractionState": "manual",
+    "localizations": {
+      "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ps": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "si": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        },
+      "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name in this group"
+          }
+        }
+    }
+    },
+    "hearthside.alias.private_name": {
+    "extractionState": "manual",
+    "localizations": {
+      "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ps": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "si": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        },
+      "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private name on this device"
+          }
+        }
+    }
+    },
+    "hearthside.alias.save": {
+    "extractionState": "manual",
+    "localizations": {
+      "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ps": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "si": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+      "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+    }
+    },
+    "hearthside.alias.trust_hint": {
+    "extractionState": "manual",
+    "localizations": {
+      "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ps": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "si": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        },
+      "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared as %@ · %@"
+          }
+        }
+    }
+    },
+    "hearthside.lan.file_unavailable": {
+    "extractionState": "manual",
+    "localizations": {
+      "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ps": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "si": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        },
+      "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file needs a group member on this Wi-Fi."
+          }
+        }
+    }
+    },
     "Images are only available in mesh chats.": {
       "extractionState": "manual",
       "localizations": {

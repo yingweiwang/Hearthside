@@ -160,7 +160,7 @@ struct ContactDetailSheet: View {
         .foregroundColor(palette.primary)
         .onAppear {
             if !didLoadAlias && fpState.canEditLocalAlias {
-                aliasDraft = fpState.localPetname ?? ""
+                aliasDraft = storedPrivateAlias(fpState) ?? fpState.localPetname ?? ""
                 didLoadAlias = true
             }
         }
@@ -168,7 +168,7 @@ struct ContactDetailSheet: View {
             if !didLoadAlias {
                 let updated = verificationModel.fingerprintPresentation(for: peerID)
                 if updated.canEditLocalAlias {
-                    aliasDraft = updated.localPetname ?? ""
+                    aliasDraft = storedPrivateAlias(updated) ?? updated.localPetname ?? ""
                     didLoadAlias = true
                 }
             }
@@ -1008,6 +1008,14 @@ struct ContactDetailSheet: View {
         let trimmed = aliasDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed != current else { return }
         verificationModel.setLocalPetname(trimmed.isEmpty ? nil : trimmed, for: peerID)
+        if let fingerprint = state.theirFingerprint {
+            privateConversationModel.setPrivateAlias(trimmed.isEmpty ? nil : trimmed, fingerprint: fingerprint)
+        }
+    }
+
+    private func storedPrivateAlias(_ state: FingerprintPresentationState) -> String? {
+        guard let fingerprint = state.theirFingerprint else { return nil }
+        return GroupAliasStore.shared.privateAlias(for: fingerprint)
     }
 }
 

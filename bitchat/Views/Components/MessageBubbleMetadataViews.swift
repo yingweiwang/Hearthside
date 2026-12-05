@@ -8,6 +8,7 @@
 //
 
 import BitFoundation
+import HearthsideArchive
 import SwiftUI
 
 /// Sender header shown above the first bubble of an incoming burst in public
@@ -18,26 +19,75 @@ struct MessageSenderHeaderView: View {
     @Environment(\.appTheme) private var theme
     @ThemedPalette private var palette
     @Environment(ConversationUIModel.self) private var conversationUIModel
+    @Environment(PrivateConversationModel.self) private var privateConversationModel: PrivateConversationModel?
+    @ObservedObject private var aliases = GroupAliasStore.shared
 
     let message: BitchatMessage
     let privatePeer: PeerID?
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 0) {
-            MessageLeadingBadges(
-                isBridged: message.isBridged,
-                showsVerifiedSeal: conversationUIModel.showsVerifiedSeal(for: message, in: privatePeer)
-            )
-            Text(conversationUIModel.formatModernSenderName(message, colorScheme: colorScheme, theme: theme))
-                .lineLimit(1)
-            Text(verbatim: message.formattedTimestamp)
-                .bitchatFont(size: 10)
-                .foregroundColor(palette.secondary.opacity(0.75))
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-                .padding(.leading, 6)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                MessageLeadingBadges(
+                    isBridged: message.isBridged,
+                    showsVerifiedSeal: conversationUIModel.showsVerifiedSeal(for: message, in: privatePeer)
+                )
+                senderLabel
+                    .lineLimit(1)
+                Text(verbatim: message.formattedTimestamp)
+                    .bitchatFont(size: 10)
+                    .foregroundColor(palette.secondary.opacity(0.75))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.leading, 6)
+            }
+            if let resolved = aliasResolution, resolved.showsPrivateOverride {
+                Text(trustHint(resolved))
+                    .bitchatFont(size: 10)
+                    .foregroundColor(palette.secondary.opacity(0.75))
+                    .lineLimit(1)
+                    .padding(.leading, 4)
+            }
         }
         .padding(.leading, 4)
+    }
+
+    @ViewBuilder
+    private var senderLabel: some View {
+        if let resolved = aliasResolution {
+            Text(resolved.displayName)
+                .bitchatFont(size: 12, weight: .semibold)
+                .foregroundColor(palette.primary)
+        } else {
+            Text(conversationUIModel.formatModernSenderName(message, colorScheme: colorScheme, theme: theme))
+        }
+    }
+
+    private var aliasResolution: AliasResolution? {
+        _ = aliases.revision
+        guard let model = privateConversationModel,
+              let peer = privatePeer, peer.isGroup,
+              let group = model.group(for: peer),
+              let sender = message.senderPeerID else { return nil }
+        let prefix = sender.bare.lowercased()
+        guard let member = group.members.first(where: { $0.fingerprint.lowercased().hasPrefix(prefix) }) else { return nil }
+        return aliases.resolution(
+            fingerprint: member.fingerprint,
+            groupID: group.groupID,
+            globalNickname: message.sender
+        )
+    }
+
+    private func trustHint(_ resolved: AliasResolution) -> String {
+        String(
+            format: String(
+                localized: "hearthside.alias.trust_hint",
+                defaultValue: "Shared as %@ · %@",
+                comment: "Shows the name the group shares and a fingerprint prefix under a private alias"
+            ),
+            resolved.sharedName,
+            AliasResolver.shortFingerprint(resolved.fingerprint)
+        )
     }
 }
 

@@ -18,10 +18,12 @@ Public relays and Blossom servers are acceptable because they only see ciphertex
 - A **group** is a bitchat private group. The home screen is the group list: create a group (including a group of one), join with a link or QR code, and switch between groups. Each group has its own keys and its own archive. Inviting someone into a one-person group later lets them catch up through reconciliation. The roster wire format still caps a group at 64 people.
 - Common actions are buttons. Slash commands still work, but you do not need them to create a group, invite someone, or send a message.
 - **Nearby**, **Places**, and the Cashu wallet are hidden until Settings → **Show classic rooms**. The code is still there.
-- **On-device archive.** Every phone keeps an encrypted copy of each group's messages, photos, and documents. Archives are partitioned by group id and are never offered to another group. When two members of the same group connect, they compare message IDs and hashes and exchange gaps. Panic wipe and Stealth Mode delete every archive and the search index.
+- **On-device archive.** Every phone keeps an encrypted copy of each group's messages, photos, and documents. Archives are partitioned by group id and are never offered to another group. When two members of the same group connect, they compare message IDs and hashes and exchange gaps. Panic wipe and Stealth Mode delete every archive, the search index, and aliases.
+- **Names.** Each person can share a different display name in each group. That name travels in the group-encrypted channel, so everyone in the group sees it. A private name (for example "Grandma") stays on this device only, encrypted at rest, and overrides the shared name in chat, the member list, and search. The shared name and fingerprint stay visible so a rename cannot impersonate someone unnoticed.
+- **Same Wi-Fi.** Members on one local network discover each other with Bonjour (`_hearthside._tcp`) and connect over TCP, including peer-to-peer Wi-Fi. The advert is a fingerprint prefix with an empty TXT record. A peer is accepted only after they sign a challenge with the signing key already pinned in a group roster. Group traffic still uses the group key. When every other member is on that link, messages stay off internet relays. Documents up to 32 MB can move directly between those peers. Photos are still compressed before they are sent.
 - **Search.** SQLite FTS5 plus on-device Vision (tags, OCR, faces, image feature prints) and EXIF. Search one group or every group on the phone. MobileCLIP is not bundled: its weights are licensed for research only, not for a product. `ArchiveTextEmbedding` is the hook for a permissively licensed Core ML encoder later. Until then, ranking uses a local token embedding over captions, tags, OCR, and chat.
 
-Group photos use the existing encrypted Blossom path. Documents up to 1 MB use that same path. The archive stores the decrypted bytes after they have been on the device. The first copy of a large file still needs internet, because group messages are not a Bluetooth file transfer. Once any member has the bytes, later catch-up can move them without the server. A one-person group never needs a peer.
+Group photos use the existing encrypted Blossom path when someone is not on the same Wi-Fi. Documents up to 1 MB use that same path. On a shared Wi-Fi network, documents up to 32 MB go directly to the members who are there. The archive stores the decrypted bytes after they have been on the device. A large file for someone who is not on the local network still needs an internet upload. Once any member has the bytes, later catch-up can move them. A one-person group never needs a peer, and it keeps the 1 MB document cap.
 
 ## Upstream
 
@@ -75,7 +77,7 @@ cd localPackages/HearthsideArchive
 swift test
 ```
 
-That suite was run here (Swift 6.2.3 on Linux): 8 tests, all passed, including two archives exchanging a text message and a file until their manifests match, sealed storage that does not contain the plaintext, and panic-style wipe.
+That suite was run here (Swift 6.2.3 on Linux): alias resolution, the LAN frame codec and handshake, archive exchange, and search ranking. The iOS app itself is not built on this machine.
 
 The full app `swift test` at the repository root needs a Mac. The Tor package imports Apple's Network framework, which this Linux environment does not have, and there is no Xcode here, so the iOS app itself was not compiled or launched. An unsigned Mac build, when Xcode is available:
 

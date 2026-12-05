@@ -2,6 +2,7 @@ import BitFoundation
 import BitLogger
 import Combine
 import Foundation
+import HearthsideArchive
 
 struct ChatViewModelServiceBundle {
     let commandProcessor: CommandProcessor
@@ -283,8 +284,41 @@ private extension ChatViewModelBootstrapper {
         viewModel.meshService.setNickname(viewModel.nickname)
     }
 
+    private func migratePrivateAliases(from viewModel: ChatViewModel) {
+        let store = GroupAliasStore.shared
+        for group in viewModel.groupStore.groups {
+            for member in group.members where store.privateAlias(for: member.fingerprint) == nil {
+                guard let petname = viewModel.identityManager.getSocialIdentity(for: member.fingerprint)?.localPetname else { continue }
+                store.setPrivateAlias(petname, fingerprint: member.fingerprint)
+            }
+        }
+    }
+
     func startRuntimeServices() {
         viewModel.meshService.startServices()
+        let viewModel = viewModel
+        LocalNetworkService.shared.configure(
+            groups: { [weak viewModel] in viewModel?.groupStore.groups ?? [] },
+            identity: { [weak viewModel] in
+                guard let mesh = viewModel?.meshService else { return nil }
+                let noise = mesh.noiseStaticPublicKeyData()
+                let signing = mesh.noiseSigningPublicKeyData()
+                guard noise.count == 32, signing.count == 32 else { return nil }
+                return LANLocalIdentity(
+                    noisePublicKey: noise,
+                    signingPublicKey: signing,
+                    signatureForChallenge: { [weak mesh] data in mesh?.noiseSignData(data) }
+                )
+            },
+            onEnvelope: { [weak viewModel] payload in
+                viewModel?.groupCoordinator.handleGroupMessagePayload(payload, timestamp: Date())
+            },
+            onFile: { [weak viewModel] fingerprint, header, bytes in
+                viewModel?.groupCoordinator.acceptLANFile(from: fingerprint, header: header, bytes: bytes)
+            }
+        )
+        LocalNetworkService.shared.start()
+        migratePrivateAliases(from: viewModel)
 
         viewModel.publicMessagePipeline.delegate = viewModel.publicConversationCoordinator
 

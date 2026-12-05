@@ -567,6 +567,22 @@ final class SecureIdentityStateManager: SecureIdentityStateManagerProtocol {
             self.saveIdentityCache()
         }
     }
+
+    /// Stealth Mode and history wipe forget private names. Trust, blocks, and keys stay.
+    func clearAllLocalPetnames() {
+        queue.sync(flags: .barrier) {
+            var changed = false
+            for fingerprint in self.cache.socialIdentities.keys {
+                guard var identity = self.cache.socialIdentities[fingerprint], identity.localPetname != nil else { continue }
+                identity.localPetname = nil
+                self.cache.socialIdentities[fingerprint] = identity
+                changed = true
+            }
+            if changed {
+                self.saveIdentityCache()
+            }
+        }
+    }
     
     // MARK: - Blocked Users Management
     

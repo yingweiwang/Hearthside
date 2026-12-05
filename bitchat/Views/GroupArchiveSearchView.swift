@@ -25,6 +25,7 @@ struct GroupArchiveSearchView: View {
     @State private var sender = ""
     @State private var place = ""
     @State private var hits: [ArchiveSearchHit] = []
+    @ObservedObject private var aliases = GroupAliasStore.shared
 
     var body: some View {
         VStack(spacing: 0) {
@@ -153,9 +154,15 @@ struct GroupArchiveSearchView: View {
 
     private func resultRow(_ hit: ArchiveSearchHit) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(hit.document.sender.isEmpty ? hit.document.kind.rawValue : hit.document.sender)
+            Text(displayedSender(hit.document).name)
                 .bitchatFont(size: 13, weight: .semibold)
                 .foregroundColor(palette.primary)
+            if let hint = displayedSender(hit.document).hint {
+                Text(hint)
+                    .bitchatFont(size: 11)
+                    .foregroundColor(palette.secondary)
+                    .lineLimit(1)
+            }
             Text(rowDetail(hit.document))
                 .bitchatFont(size: 13)
                 .foregroundColor(palette.secondary)
@@ -173,14 +180,60 @@ struct GroupArchiveSearchView: View {
     }
 
     private func refresh() {
+        _ = aliases.revision
         let ids = scopedGroupIDs
-        hits = GroupArchiveIndexer.search(ArchiveSearchQuery(
+        let found = GroupArchiveIndexer.search(ArchiveSearchQuery(
             text: text,
             groupIDs: ids,
             kind: kind,
-            sender: sender.isEmpty ? nil : sender,
+            sender: nil,
             place: place.isEmpty ? nil : place
         ))
+        let filter = sender.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !filter.isEmpty else {
+            hits = found
+            return
+        }
+        hits = found.filter { senderMatches($0.document, filter: filter) }
+    }
+
+    private func displayedSender(_ document: ArchiveSearchDocument) -> (name: String, hint: String?) {
+        guard let group = groups.first(where: { $0.groupID == document.groupID }),
+              let member = member(matching: document.sender, in: group) else {
+            let name = document.sender.isEmpty ? document.kind.rawValue : document.sender
+            return (name, nil)
+        }
+        let resolved = aliases.resolution(
+            fingerprint: member.fingerprint,
+            groupID: group.groupID,
+            globalNickname: member.nickname
+        )
+        let hint = resolved.showsPrivateOverride
+            ? "\(resolved.sharedName) · \(AliasResolver.shortFingerprint(resolved.fingerprint))"
+            : nil
+        return (resolved.displayName, hint)
+    }
+
+    private func senderMatches(_ document: ArchiveSearchDocument, filter: String) -> Bool {
+        if document.sender.range(of: filter, options: .caseInsensitive) != nil { return true }
+        guard let group = groups.first(where: { $0.groupID == document.groupID }),
+              let member = member(matching: document.sender, in: group) else { return false }
+        let resolved = aliases.resolution(
+            fingerprint: member.fingerprint,
+            groupID: group.groupID,
+            globalNickname: member.nickname
+        )
+        if resolved.displayName.range(of: filter, options: .caseInsensitive) != nil { return true }
+        if resolved.sharedName.range(of: filter, options: .caseInsensitive) != nil { return true }
+        return resolved.fingerprint.lowercased().hasPrefix(filter.lowercased())
+    }
+
+    private func member(matching storedSender: String, in group: BitchatGroup) -> GroupMember? {
+        group.members.first { member in
+            member.nickname.caseInsensitiveCompare(storedSender) == .orderedSame
+                || aliases.sharedName(groupID: group.groupID, fingerprint: member.fingerprint)?
+                    .caseInsensitiveCompare(storedSender) == .orderedSame
+        }
     }
 
     private var scopedGroupIDs: [Data] {

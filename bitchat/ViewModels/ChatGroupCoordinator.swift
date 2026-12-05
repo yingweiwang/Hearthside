@@ -123,6 +123,8 @@ final class ChatGroupCoordinator {
         archiveOfferTasks.removeAll()
         lastArchiveOfferAt.removeAll()
         FamilyArchiveService.shared.wipe()
+        GroupAliasStore.shared.wipe()
+        LocalNetworkService.shared.stop()
         FamilyDirectory.reset()
     }
 
@@ -292,6 +294,7 @@ final class ChatGroupCoordinator {
         let myFingerprint = context.myNoiseFingerprint()
         let otherMembers = group.members.filter { $0.fingerprint != myFingerprint }
         let anyMeshConnected = otherMembers.contains { context.connectedPeerID(forFingerprint: $0.fingerprint) != nil }
+        let lanCoversGroup = LocalNetworkService.shared.covers(group: group, excluding: myFingerprint)
         let hasDurableOutbox = context.groupOutboxStore != nil
         // When nobody is on BLE mesh right now, start in `.sending`: the
         // message waits in the outbox until a DM relay confirms NIP-01 `OK`,
@@ -299,7 +302,7 @@ final class ChatGroupCoordinator {
         // unconfirmed entry is marked `.failed` when it expires, so it must
         // not start as `.sent`, which group chats hide. Same rule as
         // `sendCrewCheckIn`.
-        let initialStatus: DeliveryStatus = (hasDurableOutbox && !anyMeshConnected && !otherMembers.isEmpty) ? .sending : .sent
+        let initialStatus: DeliveryStatus = (hasDurableOutbox && !anyMeshConnected && !lanCoversGroup && !otherMembers.isEmpty) ? .sending : .sent
 
         let message = BitchatMessage(
             id: messageID,
@@ -341,28 +344,30 @@ final class ChatGroupCoordinator {
         // pubkey is learned). Archive sync stays out of that outbox so a
         // catch-up cannot evict real messages. Fall back to direct send when
         // no outbox store is wired (e.g. lightweight unit tests).
-        if durableOutbox, let outboxStore = context.groupOutboxStore {
-            let pendingFingerprints = Set(otherMembers.map(\.fingerprint))
-            if !pendingFingerprints.isEmpty {
-                let evicted = outboxStore.enqueue(GroupOutboxStore.Entry(
-                    groupID: group.groupID,
-                    messageID: messageID,
-                    payload: payload,
-                    pendingMemberFingerprints: pendingFingerprints,
-                    hadMeshDeliveryAtSend: anyMeshConnected,
-                    createdAt: timestamp
-                ))
-                for dropped in evicted where echoesLocally && !dropped.hadMeshDelivery && !dropped.hadAnyNostrConfirmation {
-                    markGroupMessageFailed(dropped.messageID)
+        if !lanCoversGroup {
+            if durableOutbox, let outboxStore = context.groupOutboxStore {
+                let pendingFingerprints = Set(otherMembers.map(\.fingerprint))
+                if !pendingFingerprints.isEmpty {
+                    let evicted = outboxStore.enqueue(GroupOutboxStore.Entry(
+                        groupID: group.groupID,
+                        messageID: messageID,
+                        payload: payload,
+                        pendingMemberFingerprints: pendingFingerprints,
+                        hadMeshDeliveryAtSend: anyMeshConnected,
+                        createdAt: timestamp
+                    ))
+                    for dropped in evicted where echoesLocally && !dropped.hadMeshDelivery && !dropped.hadAnyNostrConfirmation {
+                        markGroupMessageFailed(dropped.messageID)
+                    }
+                    flushPendingNostrDeliveries(now: timestamp)
                 }
-                flushPendingNostrDeliveries(now: timestamp)
-            }
-        } else {
-            for member in otherMembers {
-                if let nostrPeerID = context.nostrReachablePeerID(forFingerprint: member.fingerprint) {
-                    context.sendGroupMessageViaNostr(payload, to: nostrPeerID)
-                } else if let pubkeyHex = resolvedNostrPubkeyHex(for: member) {
-                    context.sendGroupMessageViaNostr(payload, toPubkeyHex: pubkeyHex)
+            } else {
+                for member in otherMembers {
+                    if let nostrPeerID = context.nostrReachablePeerID(forFingerprint: member.fingerprint) {
+                        context.sendGroupMessageViaNostr(payload, to: nostrPeerID)
+                    } else if let pubkeyHex = resolvedNostrPubkeyHex(for: member) {
+                        context.sendGroupMessageViaNostr(payload, toPubkeyHex: pubkeyHex)
+                    }
                 }
             }
         }
@@ -402,8 +407,57 @@ final class ChatGroupCoordinator {
     private func sendArchiveSummary(for group: BitchatGroup, now: Date? = nil) {
         guard !TestEnvironment.isRunningTests else { return }
         lastArchiveOfferAt[group.groupID] = now ?? self.now()
-        guard let frame = FamilyArchiveService.shared.summaryFrame(for: group.groupID) else { return }
-        sendEphemeralArchiveFrame(frame, to: group)
+        if let frame = FamilyArchiveService.shared.summaryFrame(for: group.groupID) {
+            sendEphemeralArchiveFrame(frame, to: group)
+        }
+        republishMyAlias(to: group)
+    }
+
+    func acceptLANFile(from fingerprint: String, header: LANFileHeader, bytes: Data) {
+        guard bytes.count == Int(header.totalBytes),
+              bytes.count <= LocalNetworkService.maxFileBytes,
+              let group = context.groupStore.group(withID: header.groupID),
+              let member = group.members.first(where: { $0.fingerprint.lowercased() == fingerprint.lowercased() }) else { return }
+        let prefix = header.mimeType.lowercased().hasPrefix("image/")
+            ? MimeType.Category.image.messagePrefix
+            : MimeType.Category.file.messagePrefix
+        let text = prefix + header.fileName
+        let timestamp = Date()
+        let message = BitchatMessage(
+            id: header.messageID,
+            sender: member.nickname,
+            content: text,
+            timestamp: timestamp,
+            isRelay: false,
+            originalSender: nil,
+            isPrivate: true,
+            recipientNickname: group.name,
+            senderPeerID: PeerID(str: String(member.fingerprint.prefix(16))),
+            mentions: nil,
+            deliveryStatus: .sent
+        )
+        FamilyArchiveService.shared.ingest(
+            familyID: group.groupID,
+            messageID: header.messageID,
+            timestamp: timestamp,
+            senderFingerprint: member.fingerprint,
+            senderNickname: member.nickname,
+            text: text,
+            fileBytes: bytes,
+            fileName: header.fileName,
+            mimeType: header.mimeType
+        )
+        if context.appendPrivateMessage(message, to: group.peerID),
+           member.fingerprint.lowercased() != context.myNoiseFingerprint().lowercased() {
+            context.markPrivateChatUnread(group.peerID)
+        }
+    }
+
+    private func republishMyAlias(to group: BitchatGroup) {
+        let fingerprint = context.myNoiseFingerprint()
+        guard let name = GroupAliasStore.shared.sharedName(groupID: group.groupID, fingerprint: fingerprint),
+              let marker = GroupAliasAnnouncement.marker(fingerprint: fingerprint, displayName: name) else { return }
+        sendGroupMessage(marker, to: group.peerID, echoesLocally: false, durableOutbox: false)
     }
 
     private func sendEphemeralArchiveFrame(_ frame: FamilyArchiveFrame, to group: BitchatGroup) {
@@ -1227,6 +1281,17 @@ final class ChatGroupCoordinator {
         // blocked member, consistent with every other inbound path.
         guard !context.isFingerprintBlocked(member.fingerprint) else {
             SecureLogger.debug("Dropping group message from blocked member", category: .security)
+            return true
+        }
+
+        if let announcement = GroupAliasAnnouncement.parse(plaintext.content) {
+            if announcement.fingerprint.lowercased() == member.fingerprint.lowercased() {
+                GroupAliasStore.shared.setSharedName(
+                    announcement.displayName,
+                    groupID: group.groupID,
+                    fingerprint: member.fingerprint
+                )
+            }
             return true
         }
 

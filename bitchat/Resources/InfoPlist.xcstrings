@@ -1,6 +1,377 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "NSLocalNetworkUsageDescription": {
+    "extractionState": "manual",
+    "localizations": {
+      "am": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside የአካባቢ አውታረ መረብን ይጠቀማል በተመሳሳይ ዋይፋይ ላይ ያሉ የቡድን አባላትን ለመድረስ፣ ያለ ብሉቱዝ ወይም የኢንተርኔት ሪሌይ።"
+          }
+        },
+      "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Hearthside الشبكة المحلية للوصول إلى أفراد مجموعاتك على نفس شبكة Wi-Fi، دون بلوتوث أو مرحّل إنترنت."
+          }
+        },
+      "az": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside выкарыстоўвае лакальную сетку, каб дасягнуць людзей з вашых груп у той самай сетцы Wi-Fi, без Bluetooth і інтэрнэт-рэтранслятара."
+          }
+        },
+      "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside използва локалната мрежа, за да достига хората от вашите групи в същата Wi-Fi мрежа, без Bluetooth или интернет реле."
+          }
+        },
+      "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside একই ওয়াই-ফাইতে থাকা আপনার গ্রুপের মানুষদের কাছে পৌঁছাতে স্থানীয় নেটওয়ার্ক ব্যবহার করে, ব্লুটুথ বা ইন্টারনেট রিলে ছাড়াই।"
+          }
+        },
+      "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside تۆڕی ناوخۆیی بەکاردەهێنێت بۆ گەیشتن بە خەڵکی گرووپەکانت لە هەمان وای-فای، بەبێ بلووتووس یان ڕیلەی ئینتەرنێت."
+          }
+        },
+      "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Hearthside χρησιμοποιεί το τοπικό δίκτυο για να φτάνει τα άτομα των ομάδων σας στο ίδιο Wi-Fi, χωρίς Bluetooth ή αναμετάδοση μέσω διαδικτύου."
+          }
+        },
+      "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside از شبکه محلی استفاده می‌کند تا به افراد گروه‌هایتان در همان وای‌فای برسد، بدون بلوتوث یا رله اینترنت."
+          }
+        },
+      "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside એ જ Wi-Fi પરના તમારા જૂથના લોકો સુધી પહોંચવા સ્થાનિક નેટવર્ક વાપરે છે, બ્લૂટૂથ અથવા ઇન્ટરનેટ રિલે વિના."
+          }
+        },
+      "ha": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside משתמש ברשת המקומית כדי להגיע לאנשים בקבוצות שלך על אותו Wi-Fi, בלי Bluetooth ובלי ממסר אינטרנט."
+          }
+        },
+      "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside उसी वाई-फ़ाई पर मौजूद आपके समूह के लोगों तक पहुँचने के लिए स्थानीय नेटवर्क का उपयोग करता है, बिना ब्लूटूथ या इंटरनेट रिले के।"
+          }
+        },
+      "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthsideは、同じWi-Fiにいるグループの相手へ、Bluetoothやインターネット中継を使わずにローカルネットワークで届きます。"
+          }
+        },
+      "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside იყენებს ლოკალურ ქსელს, რათა იმავე Wi-Fi-ზე მყოფ ჯგუფის წევრებს მიაღწიოს, Bluetooth-ის ან ინტერნეტ-რელეს გარეშე."
+          }
+        },
+      "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside бір Wi-Fi желісіндегі топ мүшелеріне Bluetooth-сыз және интернет релесіз жергілікті желі арқылы жетеді."
+          }
+        },
+      "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside ប្រើបណ្តាញមូលដ្ឋាន ដើម្បីទៅដល់មនុស្សក្នុងក្រុមរបស់អ្នកនៅលើ Wi-Fi ដូចគ្នា ដោយគ្មាន Bluetooth ឬការបញ្ជូនតាមអ៊ីនធឺណិត។"
+          }
+        },
+      "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside ಅದೇ Wi-Fi ಯಲ್ಲಿರುವ ನಿಮ್ಮ ಗುಂಪಿನ ಜನರನ್ನು ತಲುಪಲು ಸ್ಥಳೀಯ ಜಾಲವನ್ನು ಬಳಸುತ್ತದೆ, Bluetooth ಅಥವಾ ಇಂಟರ್ನೆಟ್ ರಿಲೇ ಇಲ್ಲದೆ."
+          }
+        },
+      "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside는 같은 Wi-Fi에 있는 그룹 구성원에게 Bluetooth나 인터넷 중계 없이 로컬 네트워크로 연결합니다."
+          }
+        },
+      "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside ഒരേ വൈഫൈയിലുള്ള നിങ്ങളുടെ ഗ്രൂപ്പിലെ ആളുകളിലേക്ക് ബ്ലൂടൂത്തോ ഇന്റർനെറ്റ് റിലേയോ ഇല്ലാതെ ലോക്കൽ നെറ്റ്‌വർക്ക് ഉപയോഗിക്കുന്നു."
+          }
+        },
+      "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside त्याच वाय-फायवरील तुमच्या गटातील लोकांपर्यंत पोहोचण्यासाठी स्थानिक नेटवर्क वापरते, ब्लूटूथ किंवा इंटरनेट रिलेशिवाय."
+          }
+        },
+      "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside သည် တူညီသော Wi-Fi ပေါ်ရှိ အဖွဲ့သားများထံ Bluetooth သို့မဟုတ် အင်တာနက် relay မပါဘဲ ဒေသတွင်းကွန်ရက်ဖြင့် ဆက်သွယ်သည်။"
+          }
+        },
+      "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside एउटै Wi-Fi मा भएका तपाईंको समूहका मानिसहरूसम्म ब्लुटुथ वा इन्टरनेट रिले बिना स्थानीय नेटवर्क प्रयोग गर्छ।"
+          }
+        },
+      "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside ਉਸੇ Wi-Fi ਉੱਤੇ ਤੁਹਾਡੇ ਸਮੂਹ ਦੇ ਲੋਕਾਂ ਤੱਕ ਬਲੂਟੁੱਥ ਜਾਂ ਇੰਟਰਨੈੱਟ ਰਿਲੇ ਤੋਂ ਬਿਨਾਂ ਲੋਕਲ ਨੈੱਟਵਰਕ ਰਾਹੀਂ ਪਹੁੰਚਦਾ ਹੈ।"
+          }
+        },
+      "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "ps": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside محلي شبکه کاروي ترڅو ستاسو د ډلو خلکو ته په هماغه Wi-Fi ورسېږي، پرته له بلوتوث یا د انټرنیټ ریلې."
+          }
+        },
+      "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside использует локальную сеть, чтобы связаться с людьми из ваших групп в той же сети Wi-Fi, без Bluetooth и интернет-ретранслятора."
+          }
+        },
+      "si": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside එකම Wi-Fi එකේ සිටින ඔබේ කණ්ඩායමේ අය වෙත බ්ලූටූත් හෝ අන්තර්ජාල රිලේ නොමැතිව දේශීය ජාලය භාවිතා කරයි."
+          }
+        },
+      "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside користи локалну мрежу да допре до људи из ваших група на истом Wi-Fi-ју, без Bluetooth-а или интернет релеја."
+          }
+        },
+      "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside அதே வைஃபையில் உள்ள உங்கள் குழுவினரை ப்ளூடூத் அல்லது இணைய ரிலே இல்லாமல் உள்ளூர் பிணையம் வழியாக அடைகிறது."
+          }
+        },
+      "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside అదే Wi-Fi లో ఉన్న మీ గుంపు వారిని బ్లూటూత్ లేదా ఇంటర్నెట్ రిలే లేకుండా స్థానిక నెట్‌వర్క్ ద్వారా చేరుతుంది."
+          }
+        },
+      "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside ใช้เครือข่ายท้องถิ่นเพื่อติดต่อคนในกลุ่มที่อยู่บน Wi-Fi เดียวกัน โดยไม่ใช้บลูทูธหรือรีเลย์อินเทอร์เน็ต"
+          }
+        },
+      "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside використовує локальну мережу, щоб досягати людей із ваших груп у тій самій мережі Wi-Fi, без Bluetooth і інтернет-ретранслятора."
+          }
+        },
+      "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside اسی وائی فائی پر موجود آپ کے گروپ کے لوگوں تک بلوٹوتھ یا انٹرنیٹ ریلے کے بغیر مقامی نیٹ ورک استعمال کرتا ہے۔"
+          }
+        },
+      "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay."
+          }
+        },
+      "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside 會使用區域網絡聯絡同一 Wi-Fi 上的群組成員，無需藍牙或互聯網中繼。"
+          }
+        },
+      "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside 使用本地网络联系同一 Wi-Fi 上的群组成员，无需蓝牙或互联网中继。"
+          }
+        },
+      "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hearthside 會使用區域網路聯絡同一 Wi-Fi 上的群組成員，無需藍牙或網際網路中繼。"
+          }
+        }
+    }
+    },
     "NSBluetoothAlwaysUsageDescription": {
       "extractionState": "manual",
       "localizations": {

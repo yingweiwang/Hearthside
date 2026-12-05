@@ -314,9 +314,13 @@ struct GroupInfoSheet: View {
                             ThemedCard(padding: 0, spacing: 0) {
                                 ForEach(Array(group.members.enumerated()), id: \.element.fingerprint) { index, member in
                                     HStack(spacing: 10) {
-                                        Text(member.nickname)
-                                            .bitchatFont(size: 15)
-                                            .foregroundColor(palette.primary)
+                                        GroupMemberNameLabel(member: member, groupID: group.groupID)
+                                        GroupMemberAliasButton(
+                                            member: member,
+                                            groupID: group.groupID,
+                                            groupPeerID: groupPeerID,
+                                            isSelf: member.fingerprint.lowercased() == privateConversationModel.myNoiseFingerprint.lowercased()
+                                        )
                                         if member.fingerprint == group.creatorFingerprint {
                                             Label(
                                                 String(localized: "groups.state.creator", comment: "State label for a group the user created"),

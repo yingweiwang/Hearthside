@@ -694,7 +694,14 @@ struct LocalizationCoverageTests {
         let mainStrings = try Self.loadStrings(Self.mainCatalogPath)
         let allowedVerbatimKeys: Set<String> = [
             "app_info.app_name",
+            "hearthside.alias.clear",
+            "hearthside.alias.edit",
+            "hearthside.alias.name_in_group",
+            "hearthside.alias.private_name",
+            "hearthside.alias.save",
+            "hearthside.alias.trust_hint",
             "hearthside.composer.document",
+            "hearthside.lan.file_unavailable",
             "hearthside.document.too_large",
             "hearthside.document.unavailable",
             "hearthside.document.unreadable",

@@ -1,6 +1,7 @@
 import BitFoundation
 import Combine
 import Foundation
+import HearthsideArchive
 import Observation
 
 /// Feature model for private (direct) conversations.
@@ -277,6 +278,21 @@ final class PrivateConversationModel {
 
     var myNoiseFingerprint: String {
         chatViewModel.myNoiseFingerprint()
+    }
+
+    /// Publishes the name this group should see. Other groups keep their own name.
+    func publishMyGroupName(_ name: String, groupPeerID: PeerID) {
+        guard let group = group(for: groupPeerID),
+              let cleaned = AliasResolver.cleaned(name) else { return }
+        let fingerprint = myNoiseFingerprint
+        GroupAliasStore.shared.setSharedName(cleaned, groupID: group.groupID, fingerprint: fingerprint)
+        guard let marker = GroupAliasAnnouncement.marker(fingerprint: fingerprint, displayName: cleaned) else { return }
+        chatViewModel.groupCoordinator.sendGroupMessage(marker, to: groupPeerID, echoesLocally: false, durableOutbox: true)
+    }
+
+    /// A private name stays on this device. Passing nil removes it.
+    func setPrivateAlias(_ name: String?, fingerprint: String) {
+        GroupAliasStore.shared.setPrivateAlias(name, fingerprint: fingerprint)
     }
 
     func inviteMember(peerID: PeerID, into groupPeerID: PeerID) -> CommandResult {

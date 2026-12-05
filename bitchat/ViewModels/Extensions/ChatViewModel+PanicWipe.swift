@@ -331,6 +331,7 @@ extension ChatViewModel {
             if !(meshService is PanicResettingTransport) {
                 meshService.startServices()
             }
+            LocalNetworkService.shared.start()
 
             if !TestEnvironment.isRunningTests {
                 nostrRelayManager = NostrRelayManager.shared

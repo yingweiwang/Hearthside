@@ -291,6 +291,7 @@ extension ChatViewModel: ChatGroupContext {
 
     func broadcastGroupMessagePayload(_ payload: Data) {
         groupTransport?.broadcastGroupMessage(payload)
+        LocalNetworkService.shared.sendGroupEnvelope(payload)
     }
 
     func sendGroupStateViaNostrConfirmed(

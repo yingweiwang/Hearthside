@@ -7,10 +7,10 @@
 // The on-device archive keeps a copy so a later relay deletion does not
 // erase the file.
 //
-// TODO: A family that never has internet cannot upload to Blossom. Group
-// Protocol has no group-addressed BLE file transfer yet (1:1 Noise file
-// packets are not roster fanout). Archive sync can move bytes that some
-// member already holds, but the first offline send still fails honestly.
+// Files up to 1 MB still use Blossom when someone in the group is not on the
+// same Wi-Fi. When a member is on the local network, documents up to 32 MB
+// go straight over that link. Photos are still compressed before they are
+// packetized. A one-person group has no peer, so it keeps the 1 MB cap.
 //
 // This is free and unencumbered software released into the public domain.
 // For more information, see <https://unlicense.org>

@@ -470,6 +470,7 @@ final class AppRuntime {
             isInBackgroundPhase = true
             foregroundTorReconnectTask?.cancel()
             foregroundTorReconnectTask = nil
+            LocalNetworkService.shared.stop()
             chatViewModel.flushPersistedPrivateHistorySynchronously()
             if !PrivacyModeSettings.persistPrivateHistory {
                 BlossomMediaService.clearEncryptedRemoteMediaCache()
@@ -492,6 +493,7 @@ final class AppRuntime {
             // offline BLE mesh stopped.
             dependencies.setTorAppForeground(true)
             chatViewModel.meshService.startServices()
+            LocalNetworkService.shared.start()
             let wasInBackground = didEnterBackground
             didEnterBackground = false
             guard chatViewModel.networkActivationAllowed else { return }

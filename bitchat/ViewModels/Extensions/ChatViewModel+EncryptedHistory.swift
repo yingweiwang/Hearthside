@@ -89,6 +89,9 @@ extension ChatViewModel {
         historyPersistTask = nil
         encryptedHistoryStore.clearPersistedHistory()
         FamilyArchiveService.shared.wipe()
+        GroupAliasStore.shared.wipe()
+        (identityManager as? SecureIdentityStateManager)?.clearAllLocalPetnames()
+        unifiedPeerService.refreshPeers()
         BlossomMediaService.clearEncryptedRemoteMediaCache()
         PushNotificationExtensionBridge.syncPersistPrivateHistory(false)
         if readReceiptsDefaults.object(forKey: "sentReadReceipts") != nil {

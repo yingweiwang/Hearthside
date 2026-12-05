@@ -51,6 +51,12 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Hearthside uses the local network to reach people in your groups who are on the same Wi-Fi, without Bluetooth or an internet relay.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_hearthside._tcp</string>
+	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Hearthside uses Bluetooth to reach family members who are nearby, without the internet.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
