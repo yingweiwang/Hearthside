@@ -267,8 +267,8 @@ final class GroupSQLiteSearchIndex: @unchecked Sendable {
         let working = directory.appendingPathComponent("search.sqlite")
         let sealed = directory.appendingPathComponent("search.sqlite.sealed")
         guard let plaintext = try? Data(contentsOf: working),
-              let box = try? ChaChaPoly.seal(plaintext, using: key),
-              let combined = box.combined else { return }
+              let box = try? ChaChaPoly.seal(plaintext, using: key) else { return }
+        let combined = box.combined
         try? combined.write(to: sealed, options: writingOptions)
         try? FileManager.default.removeItem(at: working)
         protect(sealed)
