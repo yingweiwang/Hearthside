@@ -19,7 +19,8 @@ let package = Package(
         .package(path: "localPackages/Arti"),
         .package(path: "localPackages/BitFoundation"),
         .package(path: "localPackages/BitLogger"),
-        .package(path: "localPackages/BitSecp256k1")
+        .package(path: "localPackages/BitSecp256k1"),
+        .package(path: "localPackages/HearthsideArchive")
     ],
     targets: [
         .executableTarget(
@@ -28,7 +29,8 @@ let package = Package(
                 .product(name: "BitSecp256k1", package: "BitSecp256k1"),
                 .product(name: "BitFoundation", package: "BitFoundation"),
                 .product(name: "BitLogger", package: "BitLogger"),
-                .product(name: "Tor", package: "Arti")
+                .product(name: "Tor", package: "Arti"),
+                .product(name: "HearthsideArchive", package: "HearthsideArchive")
             ],
             path: "bitchat",
             exclude: [

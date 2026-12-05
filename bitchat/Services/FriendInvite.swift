@@ -24,7 +24,7 @@ enum FriendInviteError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .invalidLink:
-            return String(localized: "friend_invite.error.invalid", defaultValue: "That doesn't look like a valid bitchat invite link.", comment: "Error when a pasted or scanned friend invite link is malformed")
+            return String(localized: "friend_invite.error.invalid", defaultValue: "That doesn't look like a valid Hearthside invite link.", comment: "Error when a pasted or scanned invite link is malformed")
         case .missingOwnIdentity:
             return String(localized: "friend_invite.error.identity_unavailable", defaultValue: "Your identity keys are not ready yet. Try again in a moment.", comment: "Error when local keys are unavailable while creating or accepting an invite")
         case .cannotInviteSelf:
@@ -151,8 +151,8 @@ struct FriendInvite: Equatable, Sendable {
         return String(
             format: String(
                 localized: "friend_invite.share_payload",
-                defaultValue: "Add me (@%1$@) on bitchat to chat privately — even offline:\n%2$@\n\nGet bitchat: %3$@",
-                comment: "Share sheet message for a personal friend invite; %1$@ is nickname, %2$@ is invite link, %3$@ is App Store URL"
+                defaultValue: "Add me (@%1$@) on Hearthside — a private family chat, nearby or apart:\n%2$@\n\nUpstream bitchat: %3$@",
+                comment: "Share sheet message for a personal invite; %1$@ is nickname, %2$@ is invite link, %3$@ is the upstream project link"
             ),
             locale: .current,
             nickname,
@@ -248,7 +248,8 @@ struct FriendInvite: Equatable, Sendable {
 
         let host = components.host?.lowercased()
         let path = components.path.lowercased()
-        let isCustomScheme = components.scheme?.lowercased() == "bitchat"
+        let scheme = components.scheme?.lowercased()
+        let isCustomScheme = (scheme == "bitchat" || scheme == "hearthside")
             && host == "invite"
         let isUniversalLink = (components.scheme?.lowercased() == "https" || components.scheme?.lowercased() == "http")
             && (host == Self.universalHost || host == "www.\(Self.universalHost)")

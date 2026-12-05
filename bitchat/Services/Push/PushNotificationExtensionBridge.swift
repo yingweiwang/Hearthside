@@ -50,7 +50,7 @@ enum PushWakeupSettings {
         #endif
     }
     #if os(iOS)
-    static let bgRefreshTaskIdentifier = "chat.bitchat.refresh"
+    static let bgRefreshTaskIdentifier = "app.hearthside.refresh"
     #endif
 
     static func isEnabled(in defaults: UserDefaults = .standard) -> Bool {

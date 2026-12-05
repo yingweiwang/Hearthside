@@ -28,8 +28,8 @@ extension AppInfoView {
                     infoGuideRow(
                         icon: "bubble.left.and.bubble.right.fill",
                         tint: palette.accent,
-                        title: String(localized: "onboarding.feature.chats.title", defaultValue: "Chats", comment: "Quick guide title for Chats"),
-                        detail: String(localized: "app_info.quick_guide.chats", defaultValue: "Private 1:1 messages and encrypted groups that work seamlessly over the internet and automatically switch to Bluetooth mesh offline.", comment: "Quick guide description for Chats")
+                        title: String(localized: "onboarding.feature.chats.title", defaultValue: "Your groups", comment: "Quick guide title for groups"),
+                        detail: String(localized: "app_info.quick_guide.chats", defaultValue: "Groups for a household, for siblings, or just for you. Each one has its own keys and its own archive.", comment: "Quick guide description for groups")
                     )
 
                     Divider().opacity(0.35)
@@ -37,8 +37,8 @@ extension AppInfoView {
                     infoGuideRow(
                         icon: "antenna.radiowaves.left.and.right",
                         tint: palette.accentBlue,
-                        title: String(localized: "onboarding.feature.nearby.title", defaultValue: "Nearby", comment: "Quick guide title for Nearby"),
-                        detail: String(localized: "app_info.quick_guide.nearby", defaultValue: "Public local room powered by multi-hop Bluetooth mesh — plus live walkie-talkie voice with people around you.", comment: "Quick guide description for Nearby")
+                        title: String(localized: "onboarding.feature.nearby.title", defaultValue: "Near or far", comment: "Quick guide title for transports"),
+                        detail: String(localized: "app_info.quick_guide.nearby", defaultValue: "Bluetooth when you are nearby. Public relays when you are not. Public rooms stay hidden until you turn on classic rooms in Settings.", comment: "Quick guide description for transports and hidden public rooms")
                     )
 
                     Divider().opacity(0.35)
@@ -46,8 +46,8 @@ extension AppInfoView {
                     infoGuideRow(
                         icon: "globe.americas.fill",
                         tint: .purple,
-                        title: String(localized: "onboarding.feature.places.title", defaultValue: "Places", comment: "Quick guide title for Places"),
-                        detail: String(localized: "app_info.quick_guide.places", defaultValue: "Explore city channels, local feeds, and Location Notes around the world on the 3D globe.", comment: "Quick guide description for Places")
+                        title: String(localized: "onboarding.feature.places.title", defaultValue: "History on each phone", comment: "Quick guide title for the on-device archive"),
+                        detail: String(localized: "app_info.quick_guide.places", defaultValue: "Each phone keeps a separate encrypted archive per group, and can search photos, documents, and chat on the device.", comment: "Quick guide description for per-group archives and search")
                     )
                 }
             }

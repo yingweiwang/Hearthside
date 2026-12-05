@@ -395,187 +395,187 @@
         "am": {
           "stringUnit": {
             "state": "translated",
-            "value": "ወደ bitchat ማስቀመጥ አልተቻለም"
+            "value": "ወደ Hearthside ማስቀመጥ አልተቻለም"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "تعذر الحفظ في bitchat"
+            "value": "تعذر الحفظ في Hearthside"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat tətbiqində yadda saxlamaq alınmadı"
+            "value": "Hearthside tətbiqində yadda saxlamaq alınmadı"
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не ўдалося захаваць у bitchat"
+            "value": "Не ўдалося захаваць у Hearthside"
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не можа да се запази в bitchat"
+            "value": "Не можа да се запази в Hearthside"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "bitchat-এ সংরক্ষণ করা যায়নি"
+            "value": "Hearthside-এ সংরক্ষণ করা যায়নি"
           }
         },
         "ckb": {
           "stringUnit": {
             "state": "translated",
-            "value": "نەتوانرا لە bitchat هەڵبگیرێت"
+            "value": "نەتوانرا لە Hearthside هەڵبگیرێت"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nepodařilo se uložit do bitchat"
+            "value": "Nepodařilo se uložit do Hearthside"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kunne ikke gemme i bitchat"
+            "value": "Kunne ikke gemme i Hearthside"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Konnte nicht in bitchat gespeichert werden"
+            "value": "Konnte nicht in Hearthside gespeichert werden"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δεν ήταν δυνατή η αποθήκευση στο bitchat"
+            "value": "Δεν ήταν δυνατή η αποθήκευση στο Hearthside"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not save to bitchat"
+            "value": "Could not save to Hearthside"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No se pudo guardar en bitchat"
+            "value": "No se pudo guardar en Hearthside"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo guardar en bitchat"
+            "value": "No se pudo guardar en Hearthside"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ذخیره در bitchat ممکن نشد"
+            "value": "ذخیره در Hearthside ممکن نشد"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tallennus bitchat-sovellukseen epäonnistui"
+            "value": "Tallennus Hearthside-sovellukseen epäonnistui"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Hindi ma-save sa bitchat"
+            "value": "Hindi ma-save sa Hearthside"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Impossible d’enregistrer dans bitchat"
+            "value": "Impossible d’enregistrer dans Hearthside"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat માં સાચવી શકાયું નહીં"
+            "value": "Hearthside માં સાચવી શકાયું નહીં"
           }
         },
         "ha": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ba a iya adanawa zuwa bitchat ba"
+            "value": "Ba a iya adanawa zuwa Hearthside ba"
           }
         },
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "לא ניתן לשמור ב-bitchat"
+            "value": "לא ניתן לשמור ב-Hearthside"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "bitchat में सेव नहीं किया जा सका"
+            "value": "Hearthside में सेव नहीं किया जा सका"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spremanje u bitchat nije uspjelo"
+            "value": "Spremanje u Hearthside nije uspjelo"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nem sikerült menteni a bitchat alkalmazásba"
+            "value": "Nem sikerült menteni a Hearthside alkalmazásba"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tidak dapat menyimpan ke bitchat"
+            "value": "Tidak dapat menyimpan ke Hearthside"
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Impossibile salvare in bitchat"
+            "value": "Impossibile salvare in Hearthside"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "bitchat に保存できませんでした"
+            "value": "Hearthside に保存できませんでした"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat-ში შენახვა ვერ მოხერხდა"
+            "value": "Hearthside-ში შენახვა ვერ მოხერხდა"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat қолданбасына сақтау мүмкін болмады"
+            "value": "Hearthside қолданбасына сақтау мүмкін болмады"
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "មិនអាចរក្សាទុកក្នុង bitchat បានទេ"
+            "value": "មិនអាចរក្សាទុកក្នុង Hearthside បានទេ"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat ನಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+            "value": "Hearthside ನಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
           }
         },
         "ko": {
@@ -587,175 +587,175 @@
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat-ലേക്ക് സംരക്ഷിക്കാനായില്ല"
+            "value": "Hearthside-ലേക്ക് സംരക്ഷിക്കാനായില്ല"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat मध्ये जतन करता आले नाही"
+            "value": "Hearthside मध्ये जतन करता आले नाही"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tidak dapat menyimpan ke bitchat"
+            "value": "Tidak dapat menyimpan ke Hearthside"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat သို့ မသိမ်းဆည်းနိုင်ပါ"
+            "value": "Hearthside သို့ မသိမ်းဆည်းနိုင်ပါ"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kunne ikke lagre i bitchat"
+            "value": "Kunne ikke lagre i Hearthside"
           }
         },
         "ne": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "bitchat मा सुरक्षित गर्न सकिएन"
+            "value": "Hearthside मा सुरक्षित गर्न सकिएन"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kon niet opslaan in bitchat"
+            "value": "Kon niet opslaan in Hearthside"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ"
+            "value": "Hearthside ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Nie udało się zapisać w bitchat"
+            "value": "Nie udało się zapisać w Hearthside"
           }
         },
         "ps": {
           "stringUnit": {
             "state": "translated",
-            "value": "په bitchat کې خوندي نه شو"
+            "value": "په Hearthside کې خوندي نه شو"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Não foi possível salvar no bitchat"
+            "value": "Não foi possível salvar no Hearthside"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Não foi possível guardar no bitchat"
+            "value": "Não foi possível guardar no Hearthside"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nu s-a putut salva în bitchat"
+            "value": "Nu s-a putut salva în Hearthside"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Не удалось сохранить в bitchat"
+            "value": "Не удалось сохранить в Hearthside"
           }
         },
         "si": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat වෙත සුරැකීමට නොහැකි විය"
+            "value": "Hearthside වෙත සුරැකීමට නොහැකි විය"
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Чување у bitchat није успело"
+            "value": "Чување у Hearthside није успело"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kunde inte spara i bitchat"
+            "value": "Kunde inte spara i Hearthside"
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haikuweza kuhifadhi kwenye bitchat"
+            "value": "Haikuweza kuhifadhi kwenye Hearthside"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "bitchat-இல் சேமிக்க முடியவில்லை"
+            "value": "Hearthside-இல் சேமிக்க முடியவில்லை"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat లో సేవ్ చేయలేకపోయాము"
+            "value": "Hearthside లో సేవ్ చేయలేకపోయాము"
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "บันทึกไปยัง bitchat ไม่ได้"
+            "value": "บันทึกไปยัง Hearthside ไม่ได้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "bitchat’e kaydedilemedi"
+            "value": "Hearthside’e kaydedilemedi"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Не вдалося зберегти в bitchat"
+            "value": "Не вдалося зберегти в Hearthside"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "bitchat میں محفوظ نہیں ہو سکا"
+            "value": "Hearthside میں محفوظ نہیں ہو سکا"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitchat ga saqlab bo‘lmadi"
+            "value": "Hearthside ga saqlab bo‘lmadi"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Không thể lưu vào bitchat"
+            "value": "Không thể lưu vào Hearthside"
           }
         },
         "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法儲存至 bitchat"
+            "value": "無法儲存至 Hearthside"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "无法保存到 bitchat"
+            "value": "无法保存到 Hearthside"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "無法儲存到 bitchat"
+            "value": "無法儲存到 Hearthside"
           }
         }
       }
@@ -1547,181 +1547,181 @@
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ حُفظ في bitchat — افتح التطبيق للمراجعة"
+            "value": "✓ حُفظ في Hearthside — افتح التطبيق للمراجعة"
           }
         },
         "az": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat tətbiqində saxlanıldı — baxmaq üçün tətbiqi açın"
+            "value": "✓ Hearthside tətbiqində saxlanıldı — baxmaq üçün tətbiqi açın"
           }
         },
         "be": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Захавана ў bitchat — адкрыйце праграму для праверкі"
+            "value": "✓ Захавана ў Hearthside — адкрыйце праграму для праверкі"
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Запазено в bitchat — отворете приложението за преглед"
+            "value": "✓ Запазено в Hearthside — отворете приложението за преглед"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ bitchat-এ সংরক্ষিত — পর্যালোচনার জন্য অ্যাপটি খুলুন"
+            "value": "✓ Hearthside-এ সংরক্ষিত — পর্যালোচনার জন্য অ্যাপটি খুলুন"
           }
         },
         "ckb": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ لە bitchat هەڵگیرا — ئەپەکە بکەرەوە بۆ پێداچوونەوە"
+            "value": "✓ لە Hearthside هەڵگیرا — ئەپەکە بکەرەوە بۆ پێداچوونەوە"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Uloženo v bitchat — otevřete aplikaci ke kontrole"
+            "value": "✓ Uloženo v Hearthside — otevřete aplikaci ke kontrole"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Gemt i bitchat — åbn appen for at gennemgå"
+            "value": "✓ Gemt i Hearthside — åbn appen for at gennemgå"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ In bitchat gespeichert — App zum Prüfen öffnen"
+            "value": "✓ In Hearthside gespeichert — App zum Prüfen öffnen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Αποθηκεύτηκε στο bitchat — ανοίξτε την εφαρμογή για έλεγχο"
+            "value": "✓ Αποθηκεύτηκε στο Hearthside — ανοίξτε την εφαρμογή για έλεγχο"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Saved in bitchat — open the app to review"
+            "value": "✓ Saved in Hearthside — open the app to review"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Guardado en bitchat — abre la app para revisarlo"
+            "value": "✓ Guardado en Hearthside — abre la app para revisarlo"
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Guardado en bitchat — abre la app para revisarlo"
+            "value": "✓ Guardado en Hearthside — abre la app para revisarlo"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ در bitchat ذخیره شد — برای بازبینی، برنامه را باز کنید"
+            "value": "✓ در Hearthside ذخیره شد — برای بازبینی، برنامه را باز کنید"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Tallennettu bitchat-sovellukseen – avaa sovellus tarkistaaksesi"
+            "value": "✓ Tallennettu Hearthside-sovellukseen – avaa sovellus tarkistaaksesi"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Na-save sa bitchat — buksan ang app para suriin"
+            "value": "✓ Na-save sa Hearthside — buksan ang app para suriin"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Enregistré dans bitchat — ouvrez l’app pour vérifier"
+            "value": "✓ Enregistré dans Hearthside — ouvrez l’app pour vérifier"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat માં સાચવ્યું — સમીક્ષા કરવા ઍપ ખોલો"
+            "value": "✓ Hearthside માં સાચવ્યું — સમીક્ષા કરવા ઍપ ખોલો"
           }
         },
         "ha": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ An adana a bitchat — buɗe manhajar don dubawa"
+            "value": "✓ An adana a Hearthside — buɗe manhajar don dubawa"
           }
         },
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ נשמר ב-bitchat — יש לפתוח את האפליקציה לבדיקה"
+            "value": "✓ נשמר ב-Hearthside — יש לפתוח את האפליקציה לבדיקה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ bitchat में सेव किया गया — समीक्षा के लिए ऐप खोलें"
+            "value": "✓ Hearthside में सेव किया गया — समीक्षा के लिए ऐप खोलें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Spremljeno u bitchat — otvorite aplikaciju za pregled"
+            "value": "✓ Spremljeno u Hearthside — otvorite aplikaciju za pregled"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Mentve a bitchat alkalmazásba — nyisd meg az áttekintéshez"
+            "value": "✓ Mentve a Hearthside alkalmazásba — nyisd meg az áttekintéshez"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Disimpan di bitchat — buka aplikasi untuk meninjau"
+            "value": "✓ Disimpan di Hearthside — buka aplikasi untuk meninjau"
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Salvato in bitchat — apri l’app per controllare"
+            "value": "✓ Salvato in Hearthside — apri l’app per controllare"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ bitchat に保存しました — アプリを開いて確認してください"
+            "value": "✓ Hearthside に保存しました — アプリを開いて確認してください"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ შენახულია bitchat-ში — შესამოწმებლად გახსენით აპი"
+            "value": "✓ შენახულია Hearthside-ში — შესამოწმებლად გახსენით აპი"
           }
         },
         "kk": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat ішінде сақталды — қарап шығу үшін қолданбаны ашыңыз"
+            "value": "✓ Hearthside ішінде сақталды — қарап шығу үшін қолданбаны ашыңыз"
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ បានរក្សាទុកក្នុង bitchat — បើកកម្មវិធីដើម្បីពិនិត្យមើល"
+            "value": "✓ បានរក្សាទុកក្នុង Hearthside — បើកកម្មវិធីដើម្បីពិនិត្យមើល"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ — ಪರಿಶೀಲಿಸಲು ಆ್ಯಪ್ ತೆರೆಯಿರಿ"
+            "value": "✓ Hearthside ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ — ಪರಿಶೀಲಿಸಲು ಆ್ಯಪ್ ತೆರೆಯಿರಿ"
           }
         },
         "ko": {
@@ -1733,175 +1733,175 @@
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat-ൽ സംരക്ഷിച്ചു — പരിശോധിക്കാൻ ആപ്പ് തുറക്കുക"
+            "value": "✓ Hearthside-ൽ സംരക്ഷിച്ചു — പരിശോധിക്കാൻ ആപ്പ് തുറക്കുക"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat मध्ये जतन केले — पुनरावलोकनासाठी ॲप उघडा"
+            "value": "✓ Hearthside मध्ये जतन केले — पुनरावलोकनासाठी ॲप उघडा"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Disimpan dalam bitchat — buka aplikasi untuk menyemak"
+            "value": "✓ Disimpan dalam Hearthside — buka aplikasi untuk menyemak"
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat တွင် သိမ်းဆည်းပြီး — စစ်ဆေးရန် အက်ပ်ကို ဖွင့်ပါ"
+            "value": "✓ Hearthside တွင် သိမ်းဆည်းပြီး — စစ်ဆေးရန် အက်ပ်ကို ဖွင့်ပါ"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Lagret i bitchat – åpne appen for å se gjennom"
+            "value": "✓ Lagret i Hearthside – åpne appen for å se gjennom"
           }
         },
         "ne": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ bitchat मा सुरक्षित गरियो — समीक्षा गर्न एप खोल्नुहोस्"
+            "value": "✓ Hearthside मा सुरक्षित गरियो — समीक्षा गर्न एप खोल्नुहोस्"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Opgeslagen in bitchat — open de app om te bekijken"
+            "value": "✓ Opgeslagen in Hearthside — open de app om te bekijken"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੋ ਗਿਆ — ਸਮੀਖਿਆ ਕਰਨ ਲਈ ਐਪ ਖੋਲ੍ਹੋ"
+            "value": "✓ Hearthside ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੋ ਗਿਆ — ਸਮੀਖਿਆ ਕਰਨ ਲਈ ਐਪ ਖੋਲ੍ਹੋ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Zapisano w bitchat — otwórz aplikację, aby sprawdzić"
+            "value": "✓ Zapisano w Hearthside — otwórz aplikację, aby sprawdzić"
           }
         },
         "ps": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ په bitchat کې خوندي شو — د کتلو لپاره اپلیکیشن پرانیزئ"
+            "value": "✓ په Hearthside کې خوندي شو — د کتلو لپاره اپلیکیشن پرانیزئ"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Salvo no bitchat — abra o app para revisar"
+            "value": "✓ Salvo no Hearthside — abra o app para revisar"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Guardado no bitchat — abra a app para rever"
+            "value": "✓ Guardado no Hearthside — abra a app para rever"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Salvat în bitchat — deschide aplicația pentru a verifica"
+            "value": "✓ Salvat în Hearthside — deschide aplicația pentru a verifica"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Сохранено в bitchat — откройте приложение для проверки"
+            "value": "✓ Сохранено в Hearthside — откройте приложение для проверки"
           }
         },
         "si": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat තුළ සුරකින ලදී — සමාලෝචනය කිරීමට යෙදුම විවෘත කරන්න"
+            "value": "✓ Hearthside තුළ සුරකින ලදී — සමාලෝචනය කිරීමට යෙදුම විවෘත කරන්න"
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Сачувано у bitchat-у — отворите апликацију за преглед"
+            "value": "✓ Сачувано у Hearthside-у — отворите апликацију за преглед"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Sparat i bitchat — öppna appen för att granska"
+            "value": "✓ Sparat i Hearthside — öppna appen för att granska"
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Imehifadhiwa kwenye bitchat — fungua programu kukagua"
+            "value": "✓ Imehifadhiwa kwenye Hearthside — fungua programu kukagua"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ bitchat-இல் சேமிக்கப்பட்டது — மதிப்பாய்வு செய்ய செயலியைத் திறக்கவும்"
+            "value": "✓ Hearthside-இல் சேமிக்கப்பட்டது — மதிப்பாய்வு செய்ய செயலியைத் திறக்கவும்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat లో సేవ్ చేయబడింది — సమీక్షించడానికి యాప్ తెరవండి"
+            "value": "✓ Hearthside లో సేవ్ చేయబడింది — సమీక్షించడానికి యాప్ తెరవండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ บันทึกใน bitchat แล้ว — เปิดแอปเพื่อตรวจสอบ"
+            "value": "✓ บันทึกใน Hearthside แล้ว — เปิดแอปเพื่อตรวจสอบ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ bitchat’e kaydedildi — incelemek için uygulamayı açın"
+            "value": "✓ Hearthside’e kaydedildi — incelemek için uygulamayı açın"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Збережено в bitchat — відкрийте застосунок для перегляду"
+            "value": "✓ Збережено в Hearthside — відкрийте застосунок для перегляду"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ bitchat میں محفوظ ہو گیا — جائزے کے لیے ایپ کھولیں"
+            "value": "✓ Hearthside میں محفوظ ہو گیا — جائزے کے لیے ایپ کھولیں"
           }
         },
         "uz": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ bitchat ga saqlandi — ko‘rib chiqish uchun ilovani oching"
+            "value": "✓ Hearthside ga saqlandi — ko‘rib chiqish uchun ilovani oching"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ Đã lưu trong bitchat — mở ứng dụng để xem lại"
+            "value": "✓ Đã lưu trong Hearthside — mở ứng dụng để xem lại"
           }
         },
         "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ 已儲存於 bitchat——開啟 App 檢視"
+            "value": "✓ 已儲存於 Hearthside——開啟 App 檢視"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ 已保存在 bitchat 中 — 打开应用查看"
+            "value": "✓ 已保存在 Hearthside 中 — 打开应用查看"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "✓ 已儲存在 bitchat 中 — 開啟 App 查看"
+            "value": "✓ 已儲存在 Hearthside 中 — 開啟 App 查看"
           }
         }
       }

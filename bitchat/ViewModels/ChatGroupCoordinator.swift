@@ -1,6 +1,7 @@
 import BitFoundation
 import BitLogger
 import Foundation
+import HearthsideArchive
 
 @MainActor
 protocol ChatGroupNoiseSessionProviding: AnyObject {
@@ -70,6 +71,10 @@ final class ChatGroupCoordinator {
     /// Cached bidirectional Ed25519 + BIP-340 Schnorr proof binding our current
     /// signing key and Nostr identity, regenerated whenever either key changes.
     private var cachedSignedNostrBinding: (signingKey: Data, nostrPubkeyHex: String, binding: GroupCrypto.SignedNostrBinding)?
+    /// Debounced family-archive summaries. Sync frames are not durable outbox
+    /// entries, so a catch-up cannot evict real group messages.
+    private var archiveOfferTasks: [Data: Task<Void, Never>] = [:]
+    private var lastArchiveOfferAt: [Data: Date] = [:]
 
     init(
         context: any ChatGroupContext,
@@ -90,6 +95,7 @@ final class ChatGroupCoordinator {
     deinit {
         retryTask?.cancel()
         keyRetryTask?.cancel()
+        for task in archiveOfferTasks.values { task.cancel() }
     }
 
     func didDisconnectNostrRelay() {
@@ -113,6 +119,13 @@ final class ChatGroupCoordinator {
         isDrainingBufferedMessages = false
         cachedSignedNostrBinding = nil
         context.groupOutboxStore?.wipe()
+        for task in archiveOfferTasks.values { task.cancel() }
+        archiveOfferTasks.removeAll()
+        lastArchiveOfferAt.removeAll()
+        FamilyArchiveService.shared.wipe()
+        GroupAliasStore.shared.wipe()
+        LocalNetworkService.shared.stop()
+        FamilyDirectory.reset()
     }
 
     // MARK: - Commands
@@ -144,6 +157,9 @@ final class ChatGroupCoordinator {
         }
 
         context.startPrivateChat(with: group.peerID)
+        if !TestEnvironment.isRunningTests {
+            FamilyDirectory.register(groupID: group.groupID)
+        }
         return .success(message: String(
             format: String(localized: "system.group.created", comment: "System message after creating a group; placeholder is the group name"),
             locale: .current,
@@ -228,16 +244,23 @@ final class ChatGroupCoordinator {
     /// local echo is `.sent` when a member is on mesh (or nobody else is in
     /// the group), else `.sending` until the first relay `OK`. Group messages
     /// have no per-member acknowledgments in v1.
-    func sendGroupMessage(_ content: String, to groupPeerID: PeerID) {
+    func sendGroupMessage(
+        _ content: String,
+        to groupPeerID: PeerID,
+        echoesLocally: Bool = true,
+        durableOutbox: Bool = true
+    ) {
         guard !content.isEmpty, content.count <= TransportConfig.maxMessageLength else { return }
         guard let group = context.groupStore.group(for: groupPeerID),
               let key = context.groupStore.key(forGroupID: group.groupID) else {
             // The person is inside the group thread; the error belongs there,
-            // not on the active public timeline.
-            context.addLocalPrivateSystemMessage(
-                String(localized: "system.group.unknown", comment: "System message when sending into an unknown group"),
-                to: groupPeerID
-            )
+            // not on the active public timeline. Archive sync has no bubble.
+            if echoesLocally {
+                context.addLocalPrivateSystemMessage(
+                    String(localized: "system.group.unknown", comment: "System message when sending into an unknown group"),
+                    to: groupPeerID
+                )
+            }
             return
         }
 
@@ -259,16 +282,19 @@ final class ChatGroupCoordinator {
             )
         } catch {
             SecureLogger.error("Failed to seal group message: \(error)", category: .encryption)
-            context.addLocalPrivateSystemMessage(
-                String(localized: "system.group.send_failed", comment: "System message when sealing a group message fails"),
-                to: groupPeerID
-            )
+            if echoesLocally {
+                context.addLocalPrivateSystemMessage(
+                    String(localized: "system.group.send_failed", comment: "System message when sealing a group message fails"),
+                    to: groupPeerID
+                )
+            }
             return
         }
 
         let myFingerprint = context.myNoiseFingerprint()
         let otherMembers = group.members.filter { $0.fingerprint != myFingerprint }
         let anyMeshConnected = otherMembers.contains { context.connectedPeerID(forFingerprint: $0.fingerprint) != nil }
+        let lanCoversGroup = LocalNetworkService.shared.covers(group: group, excluding: myFingerprint)
         let hasDurableOutbox = context.groupOutboxStore != nil
         // When nobody is on BLE mesh right now, start in `.sending`: the
         // message waits in the outbox until a DM relay confirms NIP-01 `OK`,
@@ -276,7 +302,7 @@ final class ChatGroupCoordinator {
         // unconfirmed entry is marked `.failed` when it expires, so it must
         // not start as `.sent`, which group chats hide. Same rule as
         // `sendCrewCheckIn`.
-        let initialStatus: DeliveryStatus = (hasDurableOutbox && !anyMeshConnected && !otherMembers.isEmpty) ? .sending : .sent
+        let initialStatus: DeliveryStatus = (hasDurableOutbox && !anyMeshConnected && !lanCoversGroup && !otherMembers.isEmpty) ? .sending : .sent
 
         let message = BitchatMessage(
             id: messageID,
@@ -292,44 +318,200 @@ final class ChatGroupCoordinator {
             deliveryStatus: initialStatus
         )
         context.groupStore.markLocallyParticipated(groupID: group.groupID)
-        context.appendPrivateMessage(message, to: groupPeerID)
+        if echoesLocally {
+            context.appendPrivateMessage(message, to: groupPeerID)
+            if !FamilyArchiveWire.isControlMarker(content) {
+                let cached = Self.archivedFileBytes(forChatText: content)
+                FamilyArchiveService.shared.ingest(
+                    familyID: group.groupID,
+                    messageID: messageID,
+                    timestamp: timestamp,
+                    senderFingerprint: myFingerprint,
+                    senderNickname: context.nickname,
+                    text: content,
+                    fileBytes: cached?.bytes,
+                    fileName: cached?.fileName,
+                    mimeType: cached?.mimeType
+                )
+                scheduleArchiveOffer(for: group)
+            }
+        }
         context.broadcastGroupMessagePayload(payload)
 
         // Hybrid delivery: enqueue for every other member in the durable Nostr
         // outbox (confirmed via NIP-01 OK, flushed immediately when online and
         // retried automatically on relay reconnect or when a member's Nostr
-        // pubkey is learned). Fall back to direct send when no outbox store is
-        // wired (e.g. lightweight unit tests).
-        if let outboxStore = context.groupOutboxStore {
-            let pendingFingerprints = Set(otherMembers.map(\.fingerprint))
-            if !pendingFingerprints.isEmpty {
-                let evicted = outboxStore.enqueue(GroupOutboxStore.Entry(
-                    groupID: group.groupID,
-                    messageID: messageID,
-                    payload: payload,
-                    pendingMemberFingerprints: pendingFingerprints,
-                    hadMeshDeliveryAtSend: anyMeshConnected,
-                    createdAt: timestamp
-                ))
-                for dropped in evicted where !dropped.hadMeshDelivery && !dropped.hadAnyNostrConfirmation {
-                    markGroupMessageFailed(dropped.messageID)
+        // pubkey is learned). Archive sync stays out of that outbox so a
+        // catch-up cannot evict real messages. Fall back to direct send when
+        // no outbox store is wired (e.g. lightweight unit tests).
+        if !lanCoversGroup {
+            if durableOutbox, let outboxStore = context.groupOutboxStore {
+                let pendingFingerprints = Set(otherMembers.map(\.fingerprint))
+                if !pendingFingerprints.isEmpty {
+                    let evicted = outboxStore.enqueue(GroupOutboxStore.Entry(
+                        groupID: group.groupID,
+                        messageID: messageID,
+                        payload: payload,
+                        pendingMemberFingerprints: pendingFingerprints,
+                        hadMeshDeliveryAtSend: anyMeshConnected,
+                        createdAt: timestamp
+                    ))
+                    for dropped in evicted where echoesLocally && !dropped.hadMeshDelivery && !dropped.hadAnyNostrConfirmation {
+                        markGroupMessageFailed(dropped.messageID)
+                    }
+                    flushPendingNostrDeliveries(now: timestamp)
                 }
-                flushPendingNostrDeliveries(now: timestamp)
-            }
-        } else {
-            for member in otherMembers {
-                if let nostrPeerID = context.nostrReachablePeerID(forFingerprint: member.fingerprint) {
-                    context.sendGroupMessageViaNostr(payload, to: nostrPeerID)
-                } else if let pubkeyHex = resolvedNostrPubkeyHex(for: member) {
-                    context.sendGroupMessageViaNostr(payload, toPubkeyHex: pubkeyHex)
+            } else {
+                for member in otherMembers {
+                    if let nostrPeerID = context.nostrReachablePeerID(forFingerprint: member.fingerprint) {
+                        context.sendGroupMessageViaNostr(payload, to: nostrPeerID)
+                    } else if let pubkeyHex = resolvedNostrPubkeyHex(for: member) {
+                        context.sendGroupMessageViaNostr(payload, toPubkeyHex: pubkeyHex)
+                    }
                 }
             }
         }
     }
 
+    /// Bytes already decrypted on this phone for a Blossom media marker, so
+    /// the family archive does not depend on the server keeping the blob.
+    private static func archivedFileBytes(forChatText text: String) -> (bytes: Data, fileName: String?, mimeType: String?)? {
+        guard let descriptor = EncryptedRemoteMedia.parseMarker(from: text),
+              let url = BlossomMediaService.cachedDecryptedFileURL(for: descriptor),
+              let bytes = try? Data(contentsOf: url),
+              !bytes.isEmpty else { return nil }
+        return (bytes, descriptor.n, descriptor.m)
+    }
+
+    private func scheduleArchiveOffer(for group: BitchatGroup) {
+        guard !TestEnvironment.isRunningTests else { return }
+        let groupID = group.groupID
+        archiveOfferTasks[groupID]?.cancel()
+        archiveOfferTasks[groupID] = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            guard !Task.isCancelled, let self else { return }
+            self.sendArchiveSummary(for: group)
+        }
+    }
+
+    private func offerFamilyArchivesIfDue(now: Date) {
+        guard !TestEnvironment.isRunningTests else { return }
+        for group in context.groupStore.groups {
+            if let last = lastArchiveOfferAt[group.groupID], now.timeIntervalSince(last) < 20 {
+                continue
+            }
+            sendArchiveSummary(for: group, now: now)
+        }
+    }
+
+    private func sendArchiveSummary(for group: BitchatGroup, now: Date? = nil) {
+        guard !TestEnvironment.isRunningTests else { return }
+        lastArchiveOfferAt[group.groupID] = now ?? self.now()
+        if let frame = FamilyArchiveService.shared.summaryFrame(for: group.groupID) {
+            sendEphemeralArchiveFrame(frame, to: group)
+        }
+        republishMyAlias(to: group)
+    }
+
+    func acceptLANFile(from fingerprint: String, header: LANFileHeader, bytes: Data) {
+        guard bytes.count == Int(header.totalBytes),
+              bytes.count <= LocalNetworkService.maxFileBytes,
+              let group = context.groupStore.group(withID: header.groupID),
+              let member = group.members.first(where: { $0.fingerprint.lowercased() == fingerprint.lowercased() }) else { return }
+        let prefix = header.mimeType.lowercased().hasPrefix("image/")
+            ? MimeType.Category.image.messagePrefix
+            : MimeType.Category.file.messagePrefix
+        let text = prefix + header.fileName
+        let timestamp = Date()
+        let message = BitchatMessage(
+            id: header.messageID,
+            sender: member.nickname,
+            content: text,
+            timestamp: timestamp,
+            isRelay: false,
+            originalSender: nil,
+            isPrivate: true,
+            recipientNickname: group.name,
+            senderPeerID: PeerID(str: String(member.fingerprint.prefix(16))),
+            mentions: nil,
+            deliveryStatus: .sent
+        )
+        FamilyArchiveService.shared.ingest(
+            familyID: group.groupID,
+            messageID: header.messageID,
+            timestamp: timestamp,
+            senderFingerprint: member.fingerprint,
+            senderNickname: member.nickname,
+            text: text,
+            fileBytes: bytes,
+            fileName: header.fileName,
+            mimeType: header.mimeType
+        )
+        if context.appendPrivateMessage(message, to: group.peerID),
+           member.fingerprint.lowercased() != context.myNoiseFingerprint().lowercased() {
+            context.markPrivateChatUnread(group.peerID)
+        }
+    }
+
+    private func republishMyAlias(to group: BitchatGroup) {
+        let fingerprint = context.myNoiseFingerprint()
+        guard let name = GroupAliasStore.shared.sharedName(groupID: group.groupID, fingerprint: fingerprint),
+              let marker = GroupAliasAnnouncement.marker(fingerprint: fingerprint, displayName: name) else { return }
+        sendGroupMessage(marker, to: group.peerID, echoesLocally: false, durableOutbox: false)
+    }
+
+    private func sendEphemeralArchiveFrame(_ frame: FamilyArchiveFrame, to group: BitchatGroup) {
+        guard let marker = FamilyArchiveWire.marker(for: frame) else { return }
+        sendGroupMessage(marker, to: group.peerID, echoesLocally: false, durableOutbox: false)
+    }
+
+    private func absorbFamilyArchiveMarker(
+        _ content: String,
+        group: BitchatGroup,
+        sender: GroupMember,
+        nickname: String
+    ) {
+        guard let frame = FamilyArchiveWire.frame(from: content) else { return }
+        let result = FamilyArchiveService.shared.handle(frame, expectedFamilyID: group.groupID)
+        for reply in result.replies {
+            sendEphemeralArchiveFrame(reply, to: group)
+        }
+        let groupPeerID = group.peerID
+        for record in result.inserted {
+            Self.precacheArchivedMedia(record)
+            let senderPeerID = PeerID(str: String(record.senderFingerprint.prefix(16)))
+            let message = BitchatMessage(
+                id: record.messageID,
+                sender: record.senderNickname.isEmpty ? nickname : record.senderNickname,
+                content: record.text,
+                timestamp: Date(timeIntervalSince1970: TimeInterval(record.timestampMs) / 1000),
+                isRelay: false,
+                originalSender: nil,
+                isPrivate: true,
+                recipientNickname: group.name,
+                senderPeerID: record.senderFingerprint == sender.fingerprint ? senderPeerID : senderPeerID,
+                mentions: nil
+            )
+            if context.appendPrivateMessage(message, to: groupPeerID),
+               record.senderFingerprint != context.myNoiseFingerprint() {
+                context.markPrivateChatUnread(groupPeerID)
+            }
+        }
+        for record in result.updated {
+            Self.precacheArchivedMedia(record)
+        }
+    }
+
+    private static func precacheArchivedMedia(_ record: FamilyArchiveRecord) {
+        guard let bytes = record.fileBytes,
+              let descriptor = EncryptedRemoteMedia.parseMarker(from: record.text) else { return }
+        _ = BlossomMediaService.precacheDecryptedFile(plaintext: bytes, descriptor: descriptor)
+    }
+
     /// Re-offer locally queued messages when a group member comes back into
     /// range. Gossip can also backfill them using the same signed message ID.
     func flushPendingMeshDeliveries(now: Date = Date()) {
+        offerFamilyArchivesIfDue(now: now)
         guard let outbox = context.groupOutboxStore, !outbox.entries.isEmpty else { return }
         var connectedMembersByGroup: [Data: Set<String>] = [:]
         var sentIDsByGroup: [Data: Set<String>] = [:]
@@ -357,6 +539,7 @@ final class ChatGroupCoordinator {
     /// relays. Safe to call on launch, relay reconnect, foreground resume,
     /// periodic sweep, or after learning a member's Nostr pubkey.
     func flushPendingNostrDeliveries(now: Date = Date()) {
+        offerFamilyArchivesIfDue(now: now)
         drainMessagesAwaitingMembership()
         if context.isNostrDMRelayConnected() {
             flushPendingNostrKeyDeliveries()
@@ -1101,6 +1284,22 @@ final class ChatGroupCoordinator {
             return true
         }
 
+        if let announcement = GroupAliasAnnouncement.parse(plaintext.content) {
+            if announcement.fingerprint.lowercased() == member.fingerprint.lowercased() {
+                GroupAliasStore.shared.setSharedName(
+                    announcement.displayName,
+                    groupID: group.groupID,
+                    fingerprint: member.fingerprint
+                )
+            }
+            return true
+        }
+
+        if FamilyArchiveWire.isControlMarker(plaintext.content) {
+            absorbFamilyArchiveMarker(plaintext.content, group: group, sender: member, nickname: plaintext.senderNickname)
+            return true
+        }
+
         // Learn the sender's cryptographically bound Nostr pubkey from inside
         // the encrypted group envelope (`SignedNostrBinding`) so BLE-formed
         // groups seamlessly gain Nostr delivery and verified member provenance
@@ -1158,6 +1357,20 @@ final class ChatGroupCoordinator {
             senderPeerID: senderPeerID,
             mentions: nil
         )
+
+        let cachedMedia = Self.archivedFileBytes(forChatText: plaintext.content)
+        FamilyArchiveService.shared.ingest(
+            familyID: group.groupID,
+            messageID: plaintext.messageID,
+            timestamp: messageDate,
+            senderFingerprint: member.fingerprint,
+            senderNickname: senderName,
+            text: plaintext.content,
+            fileBytes: cachedMedia?.bytes,
+            fileName: cachedMedia?.fileName,
+            mimeType: cachedMedia?.mimeType
+        )
+        scheduleArchiveOffer(for: group)
 
         if context.absorbFinalizedGroupVoiceNote(message, in: groupPeerID) {
             return true

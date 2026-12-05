@@ -88,6 +88,10 @@ extension ChatViewModel {
         historyPersistTask?.cancel()
         historyPersistTask = nil
         encryptedHistoryStore.clearPersistedHistory()
+        FamilyArchiveService.shared.wipe()
+        GroupAliasStore.shared.wipe()
+        (identityManager as? SecureIdentityStateManager)?.clearAllLocalPetnames()
+        unifiedPeerService.refreshPeers()
         BlossomMediaService.clearEncryptedRemoteMediaCache()
         PushNotificationExtensionBridge.syncPersistPrivateHistory(false)
         if readReceiptsDefaults.object(forKey: "sentReadReceipts") != nil {
@@ -523,6 +527,12 @@ extension ChatViewModel {
                     )
                 }
             guard !retained.isEmpty else { continue }
+            if peerID.isGroup, let group = groupStore.group(for: peerID) {
+                FamilyArchiveService.shared.seedGroupMessages(
+                    familyID: group.groupID,
+                    messages: retained.map { ($0.id, $0.timestamp, $0.sender, $0.content) }
+                )
+            }
             let convID = ConversationID.directPeer(peerID)
             conversations.mergeRestoredPrivateMessages(retained, into: convID)
             if unreadSet.contains(rawPeerID) {

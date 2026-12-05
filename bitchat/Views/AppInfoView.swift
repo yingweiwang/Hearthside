@@ -23,6 +23,7 @@ struct AppInfoView: View {
     @ObservedObject private var pushWakeupService = PushWakeupService.shared
     #endif
     @ObservedObject private var cashuWallet = CashuWalletStore.shared
+    @AppStorage(HearthsideFeatures.classicFeaturesKey) private var showClassicFeatures = false
 
     /// Supplies the mesh topology map data. Nil (previews, missing wiring)
     /// hides the topology row entirely.
@@ -666,9 +667,17 @@ struct AppInfoView: View {
 
             // 4. Sync, Wallet & Appearance
             VStack(alignment: .leading, spacing: 10) {
-                SectionHeader(verbatim: String(localized: "app_info.settings.essentials.title", defaultValue: "SYNC, WALLET & STYLE", comment: "Section header for device sync, pocket wallet, appearance, and language"))
+                SectionHeader(verbatim: String(localized: "app_info.settings.essentials.title", defaultValue: "FAMILY, SYNC & STYLE", comment: "Section header for family settings, device sync, appearance, and language"))
 
                 settingsCard {
+                    settingToggle(
+                        title: Text(String(localized: "hearthside.settings.classic_title", defaultValue: "Show classic rooms", comment: "Settings toggle title for public mesh, location channels, and the wallet")),
+                        subtitle: Text(String(localized: "hearthside.settings.classic_subtitle", defaultValue: "Shows Nearby, Places, and the wallet. Leave this off to keep the home screen on your groups. Nothing is deleted.", comment: "Settings toggle subtitle explaining that public rooms stay available but hidden")),
+                        isOn: $showClassicFeatures
+                    )
+
+                    Divider().opacity(0.35)
+
                     Button {
                         showIdentitySyncSheet = true
                     } label: {
@@ -695,6 +704,7 @@ struct AppInfoView: View {
                     }
                     .buttonStyle(.plain)
 
+                    if showClassicFeatures {
                     Divider().opacity(0.35)
 
                     Button {
@@ -722,6 +732,7 @@ struct AppInfoView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    }
 
                     Divider().opacity(0.35)
 

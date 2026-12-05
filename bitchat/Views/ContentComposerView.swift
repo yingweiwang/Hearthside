@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 #if os(macOS)
 import AppKit
 #endif
@@ -78,6 +79,7 @@ struct ContentComposerView: View {
 
     @State private var isSlideCanceling = false
     @State private var micDragOffsetX: CGFloat = 0
+    @State private var importingDocument = false
     @State private var micOwnerID = UUID()
     @State private var pressStartedHold = false
     @State private var pressFinishedNormally = false
@@ -186,6 +188,9 @@ struct ContentComposerView: View {
 
                     if conversationUIModel.canSendMediaInCurrentContext {
                         attachmentButton
+                        if showsDocumentButton {
+                            documentButton
+                        }
                     }
 
                     sendOrMicButton
@@ -199,6 +204,25 @@ struct ContentComposerView: View {
             draftModel.cancelAutocompleteDebounce()
             autocompleteModel.dismissAutocomplete(ownerID: draftModel.id)
         }
+        .fileImporter(
+            isPresented: $importingDocument,
+            allowedContentTypes: FamilyDocumentPolicy.contentTypes,
+            allowsMultipleSelection: false
+        ) { result in
+            guard case .success(let urls) = result, let url = urls.first else { return }
+            let destination: MediaDestination?
+            if let peerID = privateConversationModel.selectedPeerID {
+                destination = .privateChat(peerID)
+            } else {
+                destination = nil
+            }
+            conversationUIModel.sendDocument(at: url, destination: destination)
+        }
+    }
+
+    private var showsDocumentButton: Bool {
+        guard let peerID = privateConversationModel.selectedPeerID else { return false }
+        return !peerID.isGeoDM && !peerID.isGeoChat
     }
 }
 
@@ -602,6 +626,21 @@ private extension ContentComposerView {
         .buttonStyle(.plain)
         .accessibilityLabel(Strings.choosePhoto)
         #endif
+    }
+
+    var documentButton: some View {
+        Button {
+            importingDocument = true
+        } label: {
+            Image(systemName: "doc.circle.fill")
+                .font(.bitchatSystem(size: 24))
+                .foregroundColor(composerAccentColor)
+                .modifier(ComposerActionFrame())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(
+            String(localized: "hearthside.composer.document", defaultValue: "Share a document", comment: "Accessibility label for the family document attachment button")
+        )
     }
 
     @ViewBuilder

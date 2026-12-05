@@ -45,7 +45,7 @@ struct CreateGroupSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             ThemedSheetHeader(
-                title: String(localized: "groups.create.title", defaultValue: "New Group", comment: "Title of the create group sheet"),
+                title: String(localized: "groups.create.title", defaultValue: "New group", comment: "Title of the sheet that creates a group"),
                 trailing: {
                     Button {
                         createGroup()
@@ -67,11 +67,11 @@ struct CreateGroupSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 8) {
-                        ThemedSectionLabel(text: String(localized: "groups.create.name_header", defaultValue: "Group Name", comment: "Section header for group name").uppercased())
+                        ThemedSectionLabel(text: String(localized: "groups.create.name_header", defaultValue: "Group name", comment: "Section header for the group name").uppercased())
 
                         ThemedCard {
                             TextField(
-                                String(localized: "groups.create.name_placeholder", defaultValue: "Group name (e.g. Weekend Trip)", comment: "Placeholder for new group name"),
+                                String(localized: "groups.create.name_placeholder", defaultValue: "Group name (for example, The Riveras)", comment: "Placeholder for a new group name"),
                                 text: $groupName
                             )
                             .textFieldStyle(.plain)
@@ -85,18 +85,18 @@ struct CreateGroupSheet: View {
                             }
                         }
 
-                        Text(String(localized: "groups.create.encryption_footer", defaultValue: "Messages are end-to-end encrypted and automatically travel over Bluetooth mesh offline and Nostr online.", comment: "Footer explaining hybrid group encryption"))
+                        Text(String(localized: "groups.create.encryption_footer", defaultValue: "A group can be just you. Messages, photos, and files stay encrypted, and each group has its own history. Invite people later and they can catch up.", comment: "Footer explaining a group can have one member and keeps its own encrypted history"))
                             .bitchatFont(size: 12)
                             .foregroundColor(palette.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        ThemedSectionLabel(text: String(localized: "groups.create.members_header", defaultValue: "Add Members (Optional)", comment: "Section header for picking initial group members").uppercased())
+                        ThemedSectionLabel(text: String(localized: "groups.create.members_header", defaultValue: "Add people now, or keep it just you", comment: "Section header for optional initial group members").uppercased())
 
                         if candidates.isEmpty {
                             ThemedCard(spacing: 10) {
-                                Text(String(localized: "groups.create.no_contacts", defaultValue: "No nearby peers or invited friends yet. You can create the group now and invite friends anytime.", comment: "Empty contacts message when creating a group"))
+                                Text(String(localized: "groups.create.no_contacts", defaultValue: "No one to add yet. Create the group now, just for you, and invite people with a link or QR code whenever you are ready.", comment: "Empty state when creating a group before anyone is nearby"))
                                     .bitchatFont(size: 13)
                                     .foregroundColor(palette.secondary)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -106,7 +106,7 @@ struct CreateGroupSheet: View {
                                     onRequestAddFriend()
                                 } label: {
                                     Label(
-                                        String(localized: "groups.create.invite_friend_cta", defaultValue: "Invite a Friend", comment: "Button to open add friend flow from create group"),
+                                        String(localized: "groups.create.invite_friend_cta", defaultValue: "Invite someone", comment: "Button to open the invite flow from the new family sheet"),
                                         systemImage: "person.badge.plus"
                                     )
                                     .bitchatFont(size: 13, weight: .semibold)
@@ -314,9 +314,13 @@ struct GroupInfoSheet: View {
                             ThemedCard(padding: 0, spacing: 0) {
                                 ForEach(Array(group.members.enumerated()), id: \.element.fingerprint) { index, member in
                                     HStack(spacing: 10) {
-                                        Text(member.nickname)
-                                            .bitchatFont(size: 15)
-                                            .foregroundColor(palette.primary)
+                                        GroupMemberNameLabel(member: member, groupID: group.groupID)
+                                        GroupMemberAliasButton(
+                                            member: member,
+                                            groupID: group.groupID,
+                                            groupPeerID: groupPeerID,
+                                            isSelf: member.fingerprint.lowercased() == privateConversationModel.myNoiseFingerprint.lowercased()
+                                        )
                                         if member.fingerprint == group.creatorFingerprint {
                                             Label(
                                                 String(localized: "groups.state.creator", comment: "State label for a group the user created"),

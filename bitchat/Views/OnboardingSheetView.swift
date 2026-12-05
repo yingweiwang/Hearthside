@@ -150,8 +150,8 @@ struct OnboardingSheetView: View {
     var body: some View {
         VStack(spacing: 0) {
             ThemedSheetHeader(
-                title: String(localized: "onboarding.title", defaultValue: "Welcome to bitchat", comment: "First-run onboarding sheet title"),
-                subtitle: String(localized: "onboarding.subtitle", defaultValue: "Private messaging over Bluetooth mesh and Nostr.", comment: "First-run onboarding sheet subtitle"),
+                title: String(localized: "onboarding.title", defaultValue: "Welcome to Hearthside", comment: "First-run onboarding sheet title"),
+                subtitle: String(localized: "onboarding.subtitle", defaultValue: "Private groups for the people you care about. Nearby over Bluetooth, and still yours when you are apart.", comment: "First-run onboarding sheet subtitle"),
                 onClose: { dismissWithoutSaving() }
             )
 
@@ -189,8 +189,8 @@ struct OnboardingSheetView: View {
                 onboardingFeatureRow(
                     icon: "bubble.left.and.bubble.right.fill",
                     tint: palette.accent,
-                    title: String(localized: "onboarding.feature.chats.title", defaultValue: "Chats", comment: "Onboarding overview item title for Chats"),
-                    detail: String(localized: "onboarding.feature.chats.detail", defaultValue: "End-to-end encrypted direct messages and private groups that work online or offline.", comment: "Onboarding overview item description for Chats")
+                    title: String(localized: "onboarding.feature.chats.title", defaultValue: "Your groups", comment: "Onboarding overview item title for groups"),
+                    detail: String(localized: "onboarding.feature.chats.detail", defaultValue: "A group can be one person, two, or a whole household. Each group has its own keys and its own history.", comment: "Onboarding overview item description for groups")
                 )
 
                 Divider()
@@ -199,8 +199,8 @@ struct OnboardingSheetView: View {
                 onboardingFeatureRow(
                     icon: "antenna.radiowaves.left.and.right",
                     tint: palette.accentBlue,
-                    title: String(localized: "onboarding.feature.nearby.title", defaultValue: "Nearby", comment: "Onboarding overview item title for Nearby"),
-                    detail: String(localized: "onboarding.feature.nearby.detail", defaultValue: "Public Bluetooth mesh chat with people around you — no internet or accounts required.", comment: "Onboarding overview item description for Nearby")
+                    title: String(localized: "onboarding.feature.nearby.title", defaultValue: "Near or far", comment: "Onboarding overview item title for transports"),
+                    detail: String(localized: "onboarding.feature.nearby.detail", defaultValue: "When you are together, messages hop over Bluetooth. When you are apart, they travel encrypted through public relays.", comment: "Onboarding overview item description for Bluetooth and relays")
                 )
 
                 Divider()
@@ -209,8 +209,8 @@ struct OnboardingSheetView: View {
                 onboardingFeatureRow(
                     icon: "globe.americas.fill",
                     tint: .purple,
-                    title: String(localized: "onboarding.feature.places.title", defaultValue: "Places", comment: "Onboarding overview item title for Places"),
-                    detail: String(localized: "onboarding.feature.places.detail", defaultValue: "Location channels and Location Notes pinned to places around the world.", comment: "Onboarding overview item description for Places")
+                    title: String(localized: "onboarding.feature.places.title", defaultValue: "History on each phone", comment: "Onboarding overview item title for the on-device archive"),
+                    detail: String(localized: "onboarding.feature.places.detail", defaultValue: "Every phone keeps an encrypted archive for each group and can catch up from someone in that same group. Nothing crosses between groups.", comment: "Onboarding overview item description for per-group archives")
                 )
             }
         }
@@ -316,7 +316,7 @@ struct OnboardingSheetView: View {
                             Text(String(localized: "onboarding.push.title", defaultValue: "Background Notifications", comment: "Onboarding toggle title for zero-config background push notifications"))
                                 .bitchatFont(size: 13, weight: .semibold)
                                 .foregroundColor(palette.primary)
-                            Text(String(localized: "onboarding.push.detail", defaultValue: "Zero-knowledge alerts so messages arrive while bitchat is closed. Decrypted only on your device.", comment: "Onboarding toggle subtitle for zero-config background push notifications"))
+                            Text(String(localized: "onboarding.push.detail", defaultValue: "Alerts so messages can arrive while Hearthside is closed. They are decrypted only on your device.", comment: "Onboarding toggle subtitle for background notifications"))
                                 .bitchatFont(size: 11)
                                 .foregroundColor(palette.secondary)
                                 .fixedSize(horizontal: false, vertical: true)

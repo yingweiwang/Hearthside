@@ -76,6 +76,8 @@ struct ContentView: View {
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
+    @AppStorage(HearthsideFeatures.classicFeaturesKey) private var showClassicFeatures = false
+    @State private var showArchiveSearch = false
     @State private var selectedTab: AppRootTab
     @State private var activePlaceChannel: GeohashChannel? = nil
     @State private var activePlaceTitle: String? = nil
@@ -110,7 +112,11 @@ struct ContentView: View {
 
     init(initialTab: AppRootTab? = nil) {
         self.shouldPersistSelection = (initialTab == nil)
-        _selectedTab = State(initialValue: initialTab ?? AppRootTab.persisted())
+        let persisted = initialTab ?? AppRootTab.persisted()
+        let visible = HearthsideFeatures.showClassicFeatures()
+            || persisted == .chats
+            || persisted == .settings
+        _selectedTab = State(initialValue: visible ? persisted : AppRootTab.chats)
     }
 
     @ThemedPalette private var palette
@@ -227,6 +233,7 @@ struct ContentView: View {
         adaptiveRootContainer
             .environment(\.composerDraftModel, draftModel)
             .onAppear { [appEnvironmentModels, voiceRecordingVM, draftModel] in
+                FamilyDirectory.migrateSingleFamilyIntoGroupList()
                 let uiModel = appEnvironmentModels.require("ContentView.onAppear")?.conversationUIModel
                 uiModel?.setCurrentColorScheme(colorScheme)
                 uiModel?.setCurrentTheme(appTheme)
@@ -338,6 +345,11 @@ struct ContentView: View {
                 ))
             }
         }
+        .onChange(of: showClassicFeatures) { _, enabled in
+            if !enabled && (selectedTab == AppRootTab.nearby || selectedTab == AppRootTab.places) {
+                selectRootTab(AppRootTab.chats)
+            }
+        }
         .onChange(of: selectedTab) { _, newTab in
             if isSplitLayout {
                 appChromeModel.clearFingerprint()
@@ -386,6 +398,7 @@ struct ContentView: View {
                 // remove the in-memory draft so it does not resurrect on the
                 // next switch back into this conversation.
                 draftModel.saveCurrentDraft()
+                GroupArchiveIndexer.seal()
             }
         }
         .sheet(
@@ -459,9 +472,15 @@ struct ContentView: View {
         .sheet(isPresented: $showCreateGroupSheet) {
             CreateGroupSheet(
                 onRequestAddFriend: { showAddFriendSheet = true },
-                onGroupCreated: { selectedTab = .chats }
+                onGroupCreated: { selectedTab = AppRootTab.chats }
             )
             .environment(peerListModel)
+        }
+        .sheet(isPresented: $showArchiveSearch) {
+            GroupArchiveSearchView(
+                groups: privateConversationModel.groupStore.groups,
+                initialGroupID: selectedPrivatePeerID?.groupIDData
+            )
         }
         .sheet(isPresented: $showWalkieTalkieSheet) {
             if let models = appEnvironmentModels.require("ContentView.walkieTalkieSheet") {
@@ -613,34 +632,51 @@ struct ContentView: View {
     }
 
     private var rootNavItems: [SectionNavItem<AppRootTab>] {
-        [
-            SectionNavItem(
-                tab: .chats,
-                title: String(localized: "tab.chats", defaultValue: "Chats", comment: "Navigation item for Chats inbox"),
-                systemImage: "bubble.left.and.bubble.right.fill",
-                badgeCount: unreadChatsCount,
-                showsAlertDot: unreadChatsCount > 0
-            ),
-            SectionNavItem(
-                tab: .nearby,
-                title: String(localized: "tab.nearby", defaultValue: "Nearby", comment: "Navigation item for Nearby Bluetooth mesh"),
-                systemImage: "antenna.radiowaves.left.and.right",
-                badgeCount: publicChatModel.unreadMeshMessageCount > 0
-                    ? publicChatModel.unreadMeshMessageCount
-                    : peerListModel.reachableMeshPeerCount,
-                showsAlertDot: publicChatModel.unreadMeshMessageCount > 0
-            ),
-            SectionNavItem(
-                tab: .places,
-                title: String(localized: "tab.places", defaultValue: "Places", comment: "Navigation item for Places location channels"),
-                systemImage: "globe.americas.fill"
-            ),
-            SectionNavItem(
-                tab: .settings,
-                title: String(localized: "chats.accessibility.settings", defaultValue: "Settings", comment: "Navigation item for Settings"),
-                systemImage: "gearshape.fill"
-            )
-        ]
+        var items: [SectionNavItem<AppRootTab>] = [chatsRootNavItem]
+        if showClassicFeatures {
+            items.append(nearbyRootNavItem)
+            items.append(placesRootNavItem)
+        }
+        items.append(settingsRootNavItem)
+        return items
+    }
+
+    private var chatsRootNavItem: SectionNavItem<AppRootTab> {
+        SectionNavItem(
+            tab: AppRootTab.chats,
+            title: String(localized: "tab.chats", defaultValue: "Chats", comment: "Navigation item for Chats inbox"),
+            systemImage: "bubble.left.and.bubble.right.fill",
+            badgeCount: unreadChatsCount,
+            showsAlertDot: unreadChatsCount > 0
+        )
+    }
+
+    private var nearbyRootNavItem: SectionNavItem<AppRootTab> {
+        SectionNavItem(
+            tab: AppRootTab.nearby,
+            title: String(localized: "tab.nearby", defaultValue: "Nearby", comment: "Navigation item for Nearby Bluetooth mesh"),
+            systemImage: "antenna.radiowaves.left.and.right",
+            badgeCount: publicChatModel.unreadMeshMessageCount > 0
+                ? publicChatModel.unreadMeshMessageCount
+                : peerListModel.reachableMeshPeerCount,
+            showsAlertDot: publicChatModel.unreadMeshMessageCount > 0
+        )
+    }
+
+    private var placesRootNavItem: SectionNavItem<AppRootTab> {
+        SectionNavItem(
+            tab: AppRootTab.places,
+            title: String(localized: "tab.places", defaultValue: "Places", comment: "Navigation item for Places location channels"),
+            systemImage: "globe.americas.fill"
+        )
+    }
+
+    private var settingsRootNavItem: SectionNavItem<AppRootTab> {
+        SectionNavItem(
+            tab: AppRootTab.settings,
+            title: String(localized: "chats.accessibility.settings", defaultValue: "Settings", comment: "Navigation item for Settings"),
+            systemImage: "gearshape.fill"
+        )
     }
 
     private func selectRootTab(_ tab: AppRootTab) {
@@ -784,6 +820,7 @@ struct ContentView: View {
                     onSelectTab: selectRootTab,
                     onOpenAddFriend: { showAddFriendSheet = true },
                     onOpenCreateGroup: { showCreateGroupSheet = true },
+                    onOpenSearch: { showArchiveSearch = true },
                     onSwitchToNearby: { selectRootTab(.nearby) },
                     onSwitchToPlaces: {
                         activePlaceChannel = nil

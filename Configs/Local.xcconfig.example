@@ -1,9 +1,10 @@
 // Your Apple Developer Team ID - https://stackoverflow.com/a/18727947
 DEVELOPMENT_TEAM = ABC123
 
-// Unique bundle id to be able to register and run locally
-PRODUCT_BUNDLE_IDENTIFIER = chat.bitchat.$(DEVELOPMENT_TEAM)
+// Unique bundle id to be able to register and run locally.
+// Register this id, the app group, and the push keychain group on your team.
+PRODUCT_BUNDLE_IDENTIFIER = app.hearthside.$(DEVELOPMENT_TEAM)
 
 // App and extensions must use an App Group and push Keychain group registered to your team.
-APP_GROUP_ID = group.chat.bitchat.$(DEVELOPMENT_TEAM)
-PUSH_KEYCHAIN_GROUP = chat.bitchat.$(DEVELOPMENT_TEAM).push
+APP_GROUP_ID = group.app.hearthside.$(DEVELOPMENT_TEAM)
+PUSH_KEYCHAIN_GROUP = app.hearthside.$(DEVELOPMENT_TEAM).push

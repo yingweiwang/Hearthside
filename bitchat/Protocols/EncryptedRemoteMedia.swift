@@ -51,7 +51,8 @@ enum EncryptedRemoteMediaError: Error, LocalizedError, Equatable {
 struct EncryptedRemoteMediaDescriptor: Codable, Equatable, Sendable {
     static let currentVersion = 1
     private static let allowedFileExtensions: Set<String> = [
-        "jpg", "jpeg", "png", "webp", "m4a", "aac", "mp3", "ogg"
+        "jpg", "jpeg", "png", "webp", "gif", "heic", "m4a", "aac", "mp3", "ogg",
+        "pdf", "txt", "md", "rtf", "doc", "docx"
     ]
 
     /// Schema version.
