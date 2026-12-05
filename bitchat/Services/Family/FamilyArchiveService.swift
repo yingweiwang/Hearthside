@@ -10,6 +10,7 @@
 // For more information, see <https://unlicense.org>
 //
 
+import BitFoundation
 import CryptoKit
 import Foundation
 import HearthsideArchive
