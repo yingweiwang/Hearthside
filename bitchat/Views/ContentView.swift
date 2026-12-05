@@ -116,7 +116,7 @@ struct ContentView: View {
         let visible = HearthsideFeatures.showClassicFeatures()
             || persisted == .chats
             || persisted == .settings
-        _selectedTab = State(initialValue: visible ? persisted : .chats)
+        _selectedTab = State(initialValue: visible ? persisted : AppRootTab.chats)
     }
 
     @ThemedPalette private var palette
@@ -346,8 +346,8 @@ struct ContentView: View {
             }
         }
         .onChange(of: showClassicFeatures) { _, enabled in
-            if !enabled && (selectedTab == .nearby || selectedTab == .places) {
-                selectRootTab(.chats)
+            if !enabled && (selectedTab == AppRootTab.nearby || selectedTab == AppRootTab.places) {
+                selectRootTab(AppRootTab.chats)
             }
         }
         .onChange(of: selectedTab) { _, newTab in
@@ -625,38 +625,51 @@ struct ContentView: View {
     }
 
     private var rootNavItems: [SectionNavItem<AppRootTab>] {
-        var items = [
-            SectionNavItem(
-                tab: .chats,
-                title: String(localized: "tab.chats", defaultValue: "Chats", comment: "Navigation item for Chats inbox"),
-                systemImage: "bubble.left.and.bubble.right.fill",
-                badgeCount: unreadChatsCount,
-                showsAlertDot: unreadChatsCount > 0
-            ),
-            SectionNavItem(
-                tab: .nearby,
-                title: String(localized: "tab.nearby", defaultValue: "Nearby", comment: "Navigation item for Nearby Bluetooth mesh"),
-                systemImage: "antenna.radiowaves.left.and.right",
-                badgeCount: publicChatModel.unreadMeshMessageCount > 0
-                    ? publicChatModel.unreadMeshMessageCount
-                    : peerListModel.reachableMeshPeerCount,
-                showsAlertDot: publicChatModel.unreadMeshMessageCount > 0
-            ),
-            SectionNavItem(
-                tab: .places,
-                title: String(localized: "tab.places", defaultValue: "Places", comment: "Navigation item for Places location channels"),
-                systemImage: "globe.americas.fill"
-            ),
-            SectionNavItem(
-                tab: .settings,
-                title: String(localized: "chats.accessibility.settings", defaultValue: "Settings", comment: "Navigation item for Settings"),
-                systemImage: "gearshape.fill"
-            )
-        ]
-        if !showClassicFeatures {
-            items.removeAll { $0.tab == .nearby || $0.tab == .places }
+        var items: [SectionNavItem<AppRootTab>] = [chatsRootNavItem]
+        if showClassicFeatures {
+            items.append(nearbyRootNavItem)
+            items.append(placesRootNavItem)
         }
+        items.append(settingsRootNavItem)
         return items
+    }
+
+    private var chatsRootNavItem: SectionNavItem<AppRootTab> {
+        SectionNavItem(
+            tab: AppRootTab.chats,
+            title: String(localized: "tab.chats", defaultValue: "Chats", comment: "Navigation item for Chats inbox"),
+            systemImage: "bubble.left.and.bubble.right.fill",
+            badgeCount: unreadChatsCount,
+            showsAlertDot: unreadChatsCount > 0
+        )
+    }
+
+    private var nearbyRootNavItem: SectionNavItem<AppRootTab> {
+        SectionNavItem(
+            tab: AppRootTab.nearby,
+            title: String(localized: "tab.nearby", defaultValue: "Nearby", comment: "Navigation item for Nearby Bluetooth mesh"),
+            systemImage: "antenna.radiowaves.left.and.right",
+            badgeCount: publicChatModel.unreadMeshMessageCount > 0
+                ? publicChatModel.unreadMeshMessageCount
+                : peerListModel.reachableMeshPeerCount,
+            showsAlertDot: publicChatModel.unreadMeshMessageCount > 0
+        )
+    }
+
+    private var placesRootNavItem: SectionNavItem<AppRootTab> {
+        SectionNavItem(
+            tab: AppRootTab.places,
+            title: String(localized: "tab.places", defaultValue: "Places", comment: "Navigation item for Places location channels"),
+            systemImage: "globe.americas.fill"
+        )
+    }
+
+    private var settingsRootNavItem: SectionNavItem<AppRootTab> {
+        SectionNavItem(
+            tab: AppRootTab.settings,
+            title: String(localized: "chats.accessibility.settings", defaultValue: "Settings", comment: "Navigation item for Settings"),
+            systemImage: "gearshape.fill"
+        )
     }
 
     /// Opens the family's chat when nothing else is selected, so the app
@@ -670,12 +683,12 @@ struct ContentView: View {
         let familyID = FamilyDirectory.primaryGroupID()
         let group = familyID.flatMap { privateConversationModel.groupStore.group(withID: $0) } ?? groups.first
         guard let group else { return }
-        if selectedTab == .nearby || selectedTab == .places, !showClassicFeatures {
-            selectedTab = .chats
+        if selectedTab == AppRootTab.nearby || selectedTab == AppRootTab.places, !showClassicFeatures {
+            selectedTab = AppRootTab.chats
         }
         privateConversationModel.openConversation(for: group.peerID)
-        if selectedTab != .chats && selectedTab != .settings {
-            selectedTab = .chats
+        if selectedTab != AppRootTab.chats && selectedTab != AppRootTab.settings {
+            selectedTab = AppRootTab.chats
         }
     }
 
