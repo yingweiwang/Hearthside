@@ -91,6 +91,9 @@ final class FamilyArchiveService: @unchecked Sendable {
         lock.lock()
         let merge = store.merge(record)
         lock.unlock()
+        if merge == .inserted || merge == .updated {
+            GroupArchiveIndexer.schedule(record)
+        }
         return merge
     }
 
@@ -158,6 +161,7 @@ final class FamilyArchiveService: @unchecked Sendable {
     }
 
     func wipe() {
+        GroupArchiveIndexer.wipe()
         lock.lock()
         store.wipe()
         lock.unlock()

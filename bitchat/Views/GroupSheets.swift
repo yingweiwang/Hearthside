@@ -45,7 +45,7 @@ struct CreateGroupSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             ThemedSheetHeader(
-                title: String(localized: "groups.create.title", defaultValue: "New family", comment: "Title of the sheet that creates a family"),
+                title: String(localized: "groups.create.title", defaultValue: "New group", comment: "Title of the sheet that creates a group"),
                 trailing: {
                     Button {
                         createGroup()
@@ -67,11 +67,11 @@ struct CreateGroupSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 8) {
-                        ThemedSectionLabel(text: String(localized: "groups.create.name_header", defaultValue: "Family name", comment: "Section header for the family name").uppercased())
+                        ThemedSectionLabel(text: String(localized: "groups.create.name_header", defaultValue: "Group name", comment: "Section header for the group name").uppercased())
 
                         ThemedCard {
                             TextField(
-                                String(localized: "groups.create.name_placeholder", defaultValue: "Family name (for example, The Riveras)", comment: "Placeholder for a new family name"),
+                                String(localized: "groups.create.name_placeholder", defaultValue: "Group name (for example, The Riveras)", comment: "Placeholder for a new group name"),
                                 text: $groupName
                             )
                             .textFieldStyle(.plain)
@@ -85,18 +85,18 @@ struct CreateGroupSheet: View {
                             }
                         }
 
-                        Text(String(localized: "groups.create.encryption_footer", defaultValue: "Messages, photos, and files are end-to-end encrypted. They travel over Bluetooth when you are together and through public relays when you are apart.", comment: "Footer explaining that a family chat stays encrypted on both transports"))
+                        Text(String(localized: "groups.create.encryption_footer", defaultValue: "A group can be just you. Messages, photos, and files stay encrypted, and each group has its own history. Invite people later and they can catch up.", comment: "Footer explaining a group can have one member and keeps its own encrypted history"))
                             .bitchatFont(size: 12)
                             .foregroundColor(palette.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        ThemedSectionLabel(text: String(localized: "groups.create.members_header", defaultValue: "Add people (optional)", comment: "Section header for picking the first people in a family").uppercased())
+                        ThemedSectionLabel(text: String(localized: "groups.create.members_header", defaultValue: "Add people now, or keep it just you", comment: "Section header for optional initial group members").uppercased())
 
                         if candidates.isEmpty {
                             ThemedCard(spacing: 10) {
-                                Text(String(localized: "groups.create.no_contacts", defaultValue: "No one to add yet. Create the family now and invite people with a link or QR code whenever you are ready.", comment: "Empty state when creating a family before anyone is nearby"))
+                                Text(String(localized: "groups.create.no_contacts", defaultValue: "No one to add yet. Create the group now, just for you, and invite people with a link or QR code whenever you are ready.", comment: "Empty state when creating a group before anyone is nearby"))
                                     .bitchatFont(size: 13)
                                     .foregroundColor(palette.secondary)
                                     .fixedSize(horizontal: false, vertical: true)

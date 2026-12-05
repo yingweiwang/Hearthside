@@ -77,7 +77,7 @@ struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
     @AppStorage(HearthsideFeatures.classicFeaturesKey) private var showClassicFeatures = false
-    @State private var didLandInFamily = false
+    @State private var showArchiveSearch = false
     @State private var selectedTab: AppRootTab
     @State private var activePlaceChannel: GeohashChannel? = nil
     @State private var activePlaceTitle: String? = nil
@@ -233,7 +233,7 @@ struct ContentView: View {
         adaptiveRootContainer
             .environment(\.composerDraftModel, draftModel)
             .onAppear { [appEnvironmentModels, voiceRecordingVM, draftModel] in
-                landInFamilyChatIfNeeded()
+                FamilyDirectory.migrateSingleFamilyIntoGroupList()
                 let uiModel = appEnvironmentModels.require("ContentView.onAppear")?.conversationUIModel
                 uiModel?.setCurrentColorScheme(colorScheme)
                 uiModel?.setCurrentTheme(appTheme)
@@ -398,6 +398,7 @@ struct ContentView: View {
                 // remove the in-memory draft so it does not resurrect on the
                 // next switch back into this conversation.
                 draftModel.saveCurrentDraft()
+                GroupArchiveIndexer.seal()
             }
         }
         .sheet(
@@ -471,9 +472,15 @@ struct ContentView: View {
         .sheet(isPresented: $showCreateGroupSheet) {
             CreateGroupSheet(
                 onRequestAddFriend: { showAddFriendSheet = true },
-                onGroupCreated: { selectedTab = .chats }
+                onGroupCreated: { selectedTab = AppRootTab.chats }
             )
             .environment(peerListModel)
+        }
+        .sheet(isPresented: $showArchiveSearch) {
+            GroupArchiveSearchView(
+                groups: privateConversationModel.groupStore.groups,
+                initialGroupID: selectedPrivatePeerID?.groupIDData
+            )
         }
         .sheet(isPresented: $showWalkieTalkieSheet) {
             if let models = appEnvironmentModels.require("ContentView.walkieTalkieSheet") {
@@ -672,26 +679,6 @@ struct ContentView: View {
         )
     }
 
-    /// Opens the family's chat when nothing else is selected, so the app
-    /// doesn't start on an empty inbox or a public room.
-    private func landInFamilyChatIfNeeded() {
-        guard !didLandInFamily else { return }
-        didLandInFamily = true
-        guard selectedPrivatePeerID == nil else { return }
-        let groups = privateConversationModel.groupStore.groups
-        FamilyDirectory.adoptPrimaryIfNeeded(groups: groups)
-        let familyID = FamilyDirectory.primaryGroupID()
-        let group = familyID.flatMap { privateConversationModel.groupStore.group(withID: $0) } ?? groups.first
-        guard let group else { return }
-        if selectedTab == AppRootTab.nearby || selectedTab == AppRootTab.places, !showClassicFeatures {
-            selectedTab = AppRootTab.chats
-        }
-        privateConversationModel.openConversation(for: group.peerID)
-        if selectedTab != AppRootTab.chats && selectedTab != AppRootTab.settings {
-            selectedTab = AppRootTab.chats
-        }
-    }
-
     private func selectRootTab(_ tab: AppRootTab) {
         let previousTab = selectedTab
         isTextFieldFocused = false
@@ -833,6 +820,7 @@ struct ContentView: View {
                     onSelectTab: selectRootTab,
                     onOpenAddFriend: { showAddFriendSheet = true },
                     onOpenCreateGroup: { showCreateGroupSheet = true },
+                    onOpenSearch: { showArchiveSearch = true },
                     onSwitchToNearby: { selectRootTab(.nearby) },
                     onSwitchToPlaces: {
                         activePlaceChannel = nil

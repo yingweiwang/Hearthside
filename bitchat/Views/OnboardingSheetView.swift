@@ -151,7 +151,7 @@ struct OnboardingSheetView: View {
         VStack(spacing: 0) {
             ThemedSheetHeader(
                 title: String(localized: "onboarding.title", defaultValue: "Welcome to Hearthside", comment: "First-run onboarding sheet title"),
-                subtitle: String(localized: "onboarding.subtitle", defaultValue: "A private family room. Nearby over Bluetooth, and still yours when you are apart.", comment: "First-run onboarding sheet subtitle"),
+                subtitle: String(localized: "onboarding.subtitle", defaultValue: "Private groups for the people you care about. Nearby over Bluetooth, and still yours when you are apart.", comment: "First-run onboarding sheet subtitle"),
                 onClose: { dismissWithoutSaving() }
             )
 
@@ -189,8 +189,8 @@ struct OnboardingSheetView: View {
                 onboardingFeatureRow(
                     icon: "bubble.left.and.bubble.right.fill",
                     tint: palette.accent,
-                    title: String(localized: "onboarding.feature.chats.title", defaultValue: "Your family", comment: "Onboarding overview item title for the family chat"),
-                    detail: String(localized: "onboarding.feature.chats.detail", defaultValue: "One end-to-end encrypted chat for your family. Create it, then invite people with a link or QR code.", comment: "Onboarding overview item description for the family chat")
+                    title: String(localized: "onboarding.feature.chats.title", defaultValue: "Your groups", comment: "Onboarding overview item title for groups"),
+                    detail: String(localized: "onboarding.feature.chats.detail", defaultValue: "A group can be one person, two, or a whole household. Each group has its own keys and its own history.", comment: "Onboarding overview item description for groups")
                 )
 
                 Divider()
@@ -210,7 +210,7 @@ struct OnboardingSheetView: View {
                     icon: "globe.americas.fill",
                     tint: .purple,
                     title: String(localized: "onboarding.feature.places.title", defaultValue: "History on each phone", comment: "Onboarding overview item title for the on-device archive"),
-                    detail: String(localized: "onboarding.feature.places.detail", defaultValue: "Every phone keeps its own encrypted archive and catches up from any other family member. Relays can forget. Your family does not have to.", comment: "Onboarding overview item description for the on-device archive")
+                    detail: String(localized: "onboarding.feature.places.detail", defaultValue: "Every phone keeps an encrypted archive for each group and can catch up from someone in that same group. Nothing crosses between groups.", comment: "Onboarding overview item description for per-group archives")
                 )
             }
         }

@@ -28,8 +28,8 @@ extension AppInfoView {
                     infoGuideRow(
                         icon: "bubble.left.and.bubble.right.fill",
                         tint: palette.accent,
-                        title: String(localized: "onboarding.feature.chats.title", defaultValue: "Your family", comment: "Quick guide title for the family chat"),
-                        detail: String(localized: "app_info.quick_guide.chats", defaultValue: "The family chat, plus private messages. Encrypted over the internet and over Bluetooth when you are together.", comment: "Quick guide description for family chats")
+                        title: String(localized: "onboarding.feature.chats.title", defaultValue: "Your groups", comment: "Quick guide title for groups"),
+                        detail: String(localized: "app_info.quick_guide.chats", defaultValue: "Groups for a household, for siblings, or just for you. Each one has its own keys and its own archive.", comment: "Quick guide description for groups")
                     )
 
                     Divider().opacity(0.35)
@@ -47,7 +47,7 @@ extension AppInfoView {
                         icon: "globe.americas.fill",
                         tint: .purple,
                         title: String(localized: "onboarding.feature.places.title", defaultValue: "History on each phone", comment: "Quick guide title for the on-device archive"),
-                        detail: String(localized: "app_info.quick_guide.places", defaultValue: "Each phone keeps an encrypted archive of messages, photos, and documents, and fills gaps from any other family member.", comment: "Quick guide description for the on-device family archive")
+                        detail: String(localized: "app_info.quick_guide.places", defaultValue: "Each phone keeps a separate encrypted archive per group, and can search photos, documents, and chat on the device.", comment: "Quick guide description for per-group archives and search")
                     )
                 }
             }

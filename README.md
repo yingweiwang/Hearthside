@@ -1,6 +1,6 @@
 # Hearthside
 
-Hearthside is a private sharing app for families: chats, photos, and documents that stay inside one family, with many families able to use the app independently of each other.
+Hearthside is a private sharing app built around groups: a household, parents and siblings, just brothers, or a group of one. A person belongs to many groups. Chats, photos, and documents stay inside the group they were shared with.
 
 It is a fork of [bitchat](https://github.com/permissionlesstech/bitchat) (public domain, Swift, iOS and macOS). The transport design is unchanged:
 
@@ -15,12 +15,13 @@ Public relays and Blossom servers are acceptable because they only see ciphertex
 ## What changed in this fork
 
 - The iOS and macOS app presents itself as **Hearthside**. Internal Swift module and type names (`bitchat`, `BitchatGroup`, `GroupProtocol`, and the rest) are intentionally unchanged so later merges from upstream stay possible.
-- A **family** is a bitchat private group. You create one from the Chats tab, invite people with the existing link or QR flow, and the app opens that chat when nothing else is selected.
-- Common actions are buttons. Slash commands still work, but you do not need them to create a family, invite someone, or send a message.
+- A **group** is a bitchat private group. The home screen is the group list: create a group (including a group of one), join with a link or QR code, and switch between groups. Each group has its own keys and its own archive. Inviting someone into a one-person group later lets them catch up through reconciliation. The roster wire format still caps a group at 64 people.
+- Common actions are buttons. Slash commands still work, but you do not need them to create a group, invite someone, or send a message.
 - **Nearby**, **Places**, and the Cashu wallet are hidden until Settings → **Show classic rooms**. The code is still there.
-- **On-device archive.** Every phone keeps an encrypted copy of the family messages, photos, and documents it has seen. The key is in the Keychain. When two members connect over the mesh or through relays, they compare message IDs and hashes and exchange what the other is missing, including file bytes, so history does not depend on a relay keeping old events. Panic wipe and Stealth Mode delete the archive.
+- **On-device archive.** Every phone keeps an encrypted copy of each group's messages, photos, and documents. Archives are partitioned by group id and are never offered to another group. When two members of the same group connect, they compare message IDs and hashes and exchange gaps. Panic wipe and Stealth Mode delete every archive and the search index.
+- **Search.** SQLite FTS5 plus on-device Vision (tags, OCR, faces, image feature prints) and EXIF. Search one group or every group on the phone. MobileCLIP is not bundled: its weights are licensed for research only, not for a product. `ArchiveTextEmbedding` is the hook for a permissively licensed Core ML encoder later. Until then, ranking uses a local token embedding over captions, tags, OCR, and chat.
 
-Group photos use the existing encrypted Blossom path (the composer now allows them). Documents (PDF, text, and other files up to 1 MB) use that same path. The archive stores the decrypted bytes after they have been on the device. A family that has never had internet still cannot upload the first copy of a large file, because group messages are not a Bluetooth file transfer. Once any member has the bytes, later catch-up can move them without the server.
+Group photos use the existing encrypted Blossom path. Documents up to 1 MB use that same path. The archive stores the decrypted bytes after they have been on the device. The first copy of a large file still needs internet, because group messages are not a Bluetooth file transfer. Once any member has the bytes, later catch-up can move them without the server. A one-person group never needs a peer.
 
 ## Upstream
 
@@ -30,7 +31,7 @@ The protocol, whitepaper, and threat model below the product name are bitchat's.
 
 ## Build and run on an iPhone
 
-This repository was not built with Xcode in the environment that prepared the change. Use a Mac with Xcode 16 or newer (iOS 17 SDK).
+The iOS app has been built with Xcode 27.2 (scheme **bitchat (iOS)**, iPhone 17 Pro simulator). The steps below are for that Xcode.
 
 1. Install Xcode and open the project:
 

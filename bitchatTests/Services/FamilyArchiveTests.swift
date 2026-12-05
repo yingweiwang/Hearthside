@@ -10,6 +10,7 @@
 // For more information, see <https://unlicense.org>
 //
 
+import BitFoundation
 import Foundation
 import Testing
 @testable import bitchat
@@ -26,6 +27,21 @@ struct HearthsideAppFamilyTests {
         #expect(FamilyDirectory.primaryGroupID(in: defaults) == first)
         FamilyDirectory.reset(in: defaults)
         #expect(FamilyDirectory.primaryGroupID(in: defaults) == nil)
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    @Test func legacyPrimaryBecomesTheFirstGroup() {
+        let suite = "hearthside-migrate-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        let first = Data(repeating: 0x11, count: 16)
+        let second = Data(repeating: 0x22, count: 16)
+        FamilyDirectory.register(groupID: first, defaults: defaults)
+        FamilyDirectory.register(groupID: second, defaults: defaults)
+        defaults.set([second.hexEncodedString(), first.hexEncodedString()], forKey: FamilyDirectory.idsKey)
+        let ordered = FamilyDirectory.orderedGroupIDs(in: defaults)
+        #expect(ordered.first == first)
+        #expect(ordered.contains(second))
         defaults.removePersistentDomain(forName: suite)
     }
 

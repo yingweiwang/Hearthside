@@ -30,6 +30,7 @@ struct ChatsInboxView: View {
     let onSelectTab: (AppRootTab) -> Void
     let onOpenAddFriend: () -> Void
     let onOpenCreateGroup: () -> Void
+    let onOpenSearch: () -> Void
     let onSwitchToNearby: () -> Void
     let onSwitchToPlaces: () -> Void
 
@@ -134,6 +135,12 @@ struct ChatsInboxView: View {
             )
         } trailing: {
             TopBarIconButton(
+                systemImage: "magnifyingglass",
+                accessibilityLabel: String(localized: "hearthside.search.open", defaultValue: "Search this group's archive", comment: "Toolbar button that opens group archive search"),
+                action: onOpenSearch
+            )
+
+            TopBarIconButton(
                 systemImage: "person.badge.plus",
                 accessibilityLabel: String(localized: "chats.accessibility.add_friend", defaultValue: "Invite or add friend", comment: "Accessibility label for add friend toolbar button"),
                 action: onOpenAddFriend
@@ -141,7 +148,7 @@ struct ChatsInboxView: View {
 
             TopBarIconButton(
                 systemImage: "person.3.fill",
-                accessibilityLabel: String(localized: "chats.accessibility.new_group", defaultValue: "New family", comment: "Accessibility label for the button that creates a family"),
+                accessibilityLabel: String(localized: "chats.accessibility.new_group", defaultValue: "New group", comment: "Accessibility label for the button that creates a group"),
                 action: onOpenCreateGroup
             )
         }
@@ -655,12 +662,12 @@ struct ChatsInboxView: View {
                     .clipShape(Circle())
 
                 VStack(spacing: 8) {
-                    Text(String(localized: "chats.empty.title", defaultValue: "A private place for your family", comment: "Empty inbox headline"))
+                    Text(String(localized: "chats.empty.title", defaultValue: "Your groups", comment: "Empty group list headline"))
                         .bitchatFont(size: 20, weight: .bold)
                         .foregroundColor(palette.primary)
                         .multilineTextAlignment(.center)
 
-                    Text(String(localized: "chats.empty.subtitle", defaultValue: "Create a family, invite people with a link or QR code, and every phone keeps its own encrypted copy of the chat.", comment: "Empty inbox description"))
+                    Text(String(localized: "chats.empty.subtitle", defaultValue: "Create a group for your household, for your siblings, or just for yourself. Invite people later with a link or QR code. Each group keeps its own encrypted history.", comment: "Empty group list description"))
                         .bitchatFont(size: 14)
                         .foregroundColor(palette.secondary)
                         .multilineTextAlignment(.center)
@@ -671,7 +678,7 @@ struct ChatsInboxView: View {
                 VStack(spacing: 10) {
                     Button(action: onOpenAddFriend) {
                         Label(
-                            String(localized: "chats.empty.invite_cta", defaultValue: "Invite someone", comment: "Primary CTA in empty Chats tab"),
+                            String(localized: "chats.empty.invite_cta", defaultValue: "Join with a link", comment: "Primary CTA to join a group or person with a link or QR code"),
                             systemImage: "person.badge.plus"
                         )
                         .bitchatFont(size: 15, weight: .semibold)
@@ -685,7 +692,7 @@ struct ChatsInboxView: View {
 
                     Button(action: onOpenCreateGroup) {
                         Label(
-                            String(localized: "chats.empty.group_cta", defaultValue: "Create a family", comment: "Secondary CTA in empty Chats tab"),
+                            String(localized: "chats.empty.group_cta", defaultValue: "Create a group", comment: "Secondary CTA to create a group, including a group of one"),
                             systemImage: "person.3.fill"
                         )
                         .bitchatFont(size: 15, weight: .medium)

@@ -44,6 +44,9 @@ struct GroupMember: Codable, Equatable {
 /// founder device loss) and optional Offline Crew Mode (encrypted location
 /// radar + structured check-ins).
 struct BitchatGroup: Codable, Equatable {
+    /// One member is a private archive on that device. The signed roster uses
+    /// a single length byte shared with upstream bitchat, so a group holds at
+    /// most 64 people until that wire format grows.
     static let maxMembers = 64
     static let maxGroups = 64
     static let maxNameLength = 40

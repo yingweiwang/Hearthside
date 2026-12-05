@@ -672,7 +672,7 @@ struct AppInfoView: View {
                 settingsCard {
                     settingToggle(
                         title: Text(String(localized: "hearthside.settings.classic_title", defaultValue: "Show classic rooms", comment: "Settings toggle title for public mesh, location channels, and the wallet")),
-                        subtitle: Text(String(localized: "hearthside.settings.classic_subtitle", defaultValue: "Shows Nearby, Places, and the wallet. Leave this off for a family-only home screen. Nothing is deleted.", comment: "Settings toggle subtitle explaining that public rooms stay available but hidden")),
+                        subtitle: Text(String(localized: "hearthside.settings.classic_subtitle", defaultValue: "Shows Nearby, Places, and the wallet. Leave this off to keep the home screen on your groups. Nothing is deleted.", comment: "Settings toggle subtitle explaining that public rooms stay available but hidden")),
                         isOn: $showClassicFeatures
                     )
 
