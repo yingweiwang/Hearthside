@@ -6,10 +6,17 @@ MACOSX_DEPLOYMENT_TARGET = 14.0
 SWIFT_VERSION = 5.0
 SWIFT_STRICT_CONCURRENCY = complete
 
-DEVELOPMENT_TEAM = L3N5LHJD5Y
+// Placeholder team. Copy Configs/Local.xcconfig.example to Configs/Local.xcconfig
+// and set your Apple Developer Team ID before a signed device build.
+DEVELOPMENT_TEAM = REPLACE_ME
 CODE_SIGN_STYLE = Automatic
 
-PRODUCT_BUNDLE_IDENTIFIER = chat.bitchat
-APP_GROUP_ID = group.chat.bitchat
-PUSH_KEYCHAIN_GROUP = chat.bitchat.push
+// Placeholder identifiers. Local.xcconfig overrides these for a personal team.
+PRODUCT_BUNDLE_IDENTIFIER = app.hearthside
+APP_GROUP_ID = group.app.hearthside
+PUSH_KEYCHAIN_GROUP = app.hearthside.push
 ENABLE_HARDENED_RUNTIME[sdk=macosx*] = YES
+
+// Optional local overrides (team id, bundle id). Debug.xcconfig includes this
+// file first, then includes Local.xcconfig again.
+#include? "Local.xcconfig"

@@ -263,6 +263,10 @@ final class ConversationUIModel {
     }
     #endif
 
+    func sendDocument(at url: URL, destination: MediaDestination? = nil) {
+        chatViewModel.sendDocument(at: url, destination: destination)
+    }
+
     func processSelectedImage(from url: URL?, destination: MediaDestination? = nil) {
         #if os(macOS)
         chatViewModel.processThenSendImage(from: url, destination: destination)
@@ -418,8 +422,9 @@ final class ConversationUIModel {
         let canSendMedia: Bool
         let canSendVoice: Bool
         if let selectedPeerID = privateConversationModel.selectedPeerID {
-            // Image transfer is not wired for groups in v1; live voice PTT is.
-            canSendMedia = !(selectedPeerID.isGeoDM || selectedPeerID.isGeoChat || selectedPeerID.isGroup)
+            // Photos and documents are allowed in private chats and families
+            // (groups). Live voice PTT was already allowed there. Geo rooms stay blocked.
+            canSendMedia = !(selectedPeerID.isGeoDM || selectedPeerID.isGeoChat)
             canSendVoice = !(selectedPeerID.isGeoDM || selectedPeerID.isGeoChat)
         } else {
             switch activeChannel {

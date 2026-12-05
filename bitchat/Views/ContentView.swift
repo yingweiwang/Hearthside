@@ -76,6 +76,8 @@ struct ContentView: View {
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
+    @AppStorage(HearthsideFeatures.classicFeaturesKey) private var showClassicFeatures = false
+    @State private var didLandInFamily = false
     @State private var selectedTab: AppRootTab
     @State private var activePlaceChannel: GeohashChannel? = nil
     @State private var activePlaceTitle: String? = nil
@@ -110,7 +112,11 @@ struct ContentView: View {
 
     init(initialTab: AppRootTab? = nil) {
         self.shouldPersistSelection = (initialTab == nil)
-        _selectedTab = State(initialValue: initialTab ?? AppRootTab.persisted())
+        let persisted = initialTab ?? AppRootTab.persisted()
+        let visible = HearthsideFeatures.showClassicFeatures()
+            || persisted == .chats
+            || persisted == .settings
+        _selectedTab = State(initialValue: visible ? persisted : .chats)
     }
 
     @ThemedPalette private var palette
@@ -227,6 +233,7 @@ struct ContentView: View {
         adaptiveRootContainer
             .environment(\.composerDraftModel, draftModel)
             .onAppear { [appEnvironmentModels, voiceRecordingVM, draftModel] in
+                landInFamilyChatIfNeeded()
                 let uiModel = appEnvironmentModels.require("ContentView.onAppear")?.conversationUIModel
                 uiModel?.setCurrentColorScheme(colorScheme)
                 uiModel?.setCurrentTheme(appTheme)
@@ -336,6 +343,11 @@ struct ContentView: View {
                     fingerprint: nil,
                     channel: newChannel
                 ))
+            }
+        }
+        .onChange(of: showClassicFeatures) { _, enabled in
+            if !enabled && (selectedTab == .nearby || selectedTab == .places) {
+                selectRootTab(.chats)
             }
         }
         .onChange(of: selectedTab) { _, newTab in
@@ -613,7 +625,7 @@ struct ContentView: View {
     }
 
     private var rootNavItems: [SectionNavItem<AppRootTab>] {
-        [
+        var items = [
             SectionNavItem(
                 tab: .chats,
                 title: String(localized: "tab.chats", defaultValue: "Chats", comment: "Navigation item for Chats inbox"),
@@ -641,6 +653,30 @@ struct ContentView: View {
                 systemImage: "gearshape.fill"
             )
         ]
+        if !showClassicFeatures {
+            items.removeAll { $0.tab == .nearby || $0.tab == .places }
+        }
+        return items
+    }
+
+    /// Opens the family's chat when nothing else is selected, so the app
+    /// doesn't start on an empty inbox or a public room.
+    private func landInFamilyChatIfNeeded() {
+        guard !didLandInFamily else { return }
+        didLandInFamily = true
+        guard selectedPrivatePeerID == nil else { return }
+        let groups = privateConversationModel.groupStore.groups
+        FamilyDirectory.adoptPrimaryIfNeeded(groups: groups)
+        let familyID = FamilyDirectory.primaryGroupID()
+        let group = familyID.flatMap { privateConversationModel.groupStore.group(withID: $0) } ?? groups.first
+        guard let group else { return }
+        if selectedTab == .nearby || selectedTab == .places, !showClassicFeatures {
+            selectedTab = .chats
+        }
+        privateConversationModel.openConversation(for: group.peerID)
+        if selectedTab != .chats && selectedTab != .settings {
+            selectedTab = .chats
+        }
     }
 
     private func selectRootTab(_ tab: AppRootTab) {

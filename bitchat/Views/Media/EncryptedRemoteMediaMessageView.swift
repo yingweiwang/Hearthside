@@ -209,6 +209,9 @@ struct EncryptedRemoteMediaMessageView: View {
         .task(id: descriptor.h) {
             let targetHash = descriptor.h
             let ramOnly = isRAMOnlyConversation
+            if !ramOnly {
+                _ = FamilyArchiveService.shared.precacheIfArchived(descriptor)
+            }
             let descriptorChanged = loadState.syncCachedState(
                 for: descriptor,
                 isRAMOnly: ramOnly,

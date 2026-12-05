@@ -53,8 +53,21 @@ enum MediaDestination: Equatable {
         case .publicMesh:
             return true
         case .privateChat(let peerID):
-            return !peerID.isGeoDM && !peerID.isGeoChat && !peerID.isGroup
+            // Groups share photos through the same encrypted Blossom marker
+            // path as remote 1:1 chats. Geo rooms stay excluded.
+            return !peerID.isGeoDM && !peerID.isGeoChat
         case .unsupported:
+            return false
+        }
+    }
+
+    /// Family documents use the same private/group media route as photos.
+    /// Public mesh and location rooms do not accept them.
+    var allowsDocuments: Bool {
+        switch self {
+        case .privateChat(let peerID):
+            return !peerID.isGeoDM && !peerID.isGeoChat
+        case .publicMesh, .unsupported:
             return false
         }
     }

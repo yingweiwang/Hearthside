@@ -218,6 +218,10 @@ extension ChatViewModel {
         liveVoiceCoordinator.handleVoiceFramePayload(from: peerID, payload: payload, timestamp: timestamp)
     }
 
+    func sendDocument(at url: URL, destination: MediaDestination? = nil) {
+        mediaTransferCoordinator.sendDocument(at: url, destination: destination)
+    }
+
     #if os(iOS)
     func processThenSendImage(_ image: UIImage?, destination: MediaDestination? = nil) {
         mediaTransferCoordinator.processThenSendImage(image, destination: destination)

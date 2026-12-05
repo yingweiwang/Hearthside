@@ -1,174 +1,90 @@
-<img width="256" height="256" alt="icon_128x128@2x" src="https://github.com/user-attachments/assets/90133f83-b4f6-41c6-aab9-25d0859d2a47" />
+# Hearthside
 
-## bitchat
+Hearthside is a private sharing app for families: chats, photos, and documents that stay inside one family, with many families able to use the app independently of each other.
 
-A decentralized peer-to-peer messaging app with dual transport architecture: local Bluetooth mesh networks for offline communication and internet-based Nostr protocol for global reach. No accounts, no phone numbers, no central servers. It's the side-groupchat.
+It is a fork of [bitchat](https://github.com/permissionlesstech/bitchat) (public domain, Swift, iOS and macOS). The transport design is unchanged:
 
-[bitchat.free](http://bitchat.free)
+- Bluetooth LE mesh when people are nearby
+- Nostr relays when they are apart
+- Blossom servers for encrypted media
+- store-and-forward
+- end-to-end encryption
 
-📲 [App Store](https://apps.apple.com/us/app/bitchat-mesh/id6748219622)
+Public relays and Blossom servers are acceptable because they only see ciphertext. Hearthside does not add a server, a home peer, or an always-on family device for the person running it.
 
-📲 [Play Store](https://play.google.com/store/apps/details?id=com.bitchat.droid)
+## What changed in this fork
 
-### Getting a copy you can trust
+- The iOS and macOS app presents itself as **Hearthside**. Internal Swift module and type names (`bitchat`, `BitchatGroup`, `GroupProtocol`, and the rest) are intentionally unchanged so later merges from upstream stay possible.
+- A **family** is a bitchat private group. You create one from the Chats tab, invite people with the existing link or QR flow, and the app opens that chat when nothing else is selected.
+- Common actions are buttons. Slash commands still work, but you do not need them to create a family, invite someone, or send a message.
+- **Nearby**, **Places**, and the Cashu wallet are hidden until Settings → **Show classic rooms**. The code is still there.
+- **On-device archive.** Every phone keeps an encrypted copy of the family messages, photos, and documents it has seen. The key is in the Keychain. When two members connect over the mesh or through relays, they compare message IDs and hashes and exchange what the other is missing, including file bytes, so history does not depend on a relay keeping old events. Panic wipe and Stealth Mode delete the archive.
 
-Install from the App Store, or build from source you have verified. A compiled build from anywhere else cannot be verified — see [Verifying bitchat](docs/VERIFYING-A-BUILD.md) for how to check source against the per-release hash manifest, and for what to do if that is the only build you can get.
+Group photos use the existing encrypted Blossom path (the composer now allows them). Documents (PDF, text, and other files up to 1 MB) use that same path. The archive stores the decrypted bytes after they have been on the device. A family that has never had internet still cannot upload the first copy of a large file, because group messages are not a Bluetooth file transfer. Once any member has the bytes, later catch-up can move them without the server.
 
-This matters more than it usually would: this repository has been the target of takedown demands, and when a repository or releases page disappears, mirrors appear that nobody can check.
+## Upstream
 
-## License
+bitchat is public domain. See [LICENSE](LICENSE). This fork keeps that dedication.
 
-This project is released into the public domain. See the [LICENSE](LICENSE) file for details.
+The protocol, whitepaper, and threat model below the product name are bitchat's. Hearthside does not operate the relay list or the push gateway. Background push stays optional and off by default. It still expects someone else's gateway if you turn it on. Leave it off if you want no service of your own and no dependency on a push gateway.
 
-## Features
+## Build and run on an iPhone
 
-- **Dual Transport Architecture**: Bluetooth mesh for offline + Nostr protocol for internet-based messaging
-- **Tor Routing (On by Default)**: Optional internet traffic (Nostr relays, Blossom media, Cashu mints, and push gateway registration) routes over an embedded Arti Tor runtime by default in both Everyday Mode and Stealth Mode
-- **Location-Based Channels**: Geographic chat rooms using geohash coordinates over global Nostr relays
-- **Intelligent Message Routing**: Automatically chooses best transport (Bluetooth → Nostr fallback → store-and-forward couriers)
-- **Decentralized Mesh Network**: Automatic peer discovery and multi-hop message relay over Bluetooth LE
-- **Privacy First**: No accounts, no phone numbers, no messaging servers. Note that the mesh does use a persistent per-device identifier derived from your identity key — see [the whitepaper](WHITEPAPER.md) on identity and metadata for what a nearby radio can observe
-- **Private Message End-to-End Encryption**: [Noise Protocol](https://noiseprotocol.org) for mesh (with one-time prekeys for forward-secret courier mail), and NIP-17 / NIP-44 v2 / NIP-59 (plus legacy `v2:` fallback) over Nostr
-- **Private Groups**: End-to-end encrypted group chats (`GroupProtocol`) with ChaCha20-Poly1305 encryption, Ed25519-signed membership/epoch updates, and dual mesh + Nostr delivery
-- **Offline Crew Mode**: Opt-in per-group encrypted GPS pins (Crew Radar), check-ins (Safe, Moving, Meetup, SOS), and copy/paste Crew invite links, stored in RAM only with automatic TTL expiry and hard-disabled in Stealth Mode
-- **Blossom End-to-End Encrypted Media**: Photos and voice notes in remote 1:1 DMs (and voice notes in private groups; group photo attachments are not yet enabled in the composer) are encrypted locally with per-file AES-256-GCM keys before uploading ciphertext to Blossom servers over Tor
-- **Push-to-Talk / Walkie-Talkie**: Live hold-to-talk audio over Bluetooth mesh
-- **Cashu Ecash Wallet**: Optional Chaumian ecash wallet (NUT-01/02/03/07/09/12) routed over Tor
-- **Backup & Device Linking**: Passphrase-encrypted portable identity backups (`IdentityRecoveryKit`) and short-lived copy/paste encrypted device-linking codes with a 6-digit PIN (`DeviceLinkingService`)
-- **Opt-In Background Push Notifications**: Zero-knowledge APNs wake-ups (Everyday Mode only, off by default) decrypted locally on-device by the Notification Service Extension
-- **IRC-Style Commands**: Familiar `/slap`, `/msg`, `/who` style interface
-- **Universal App**: Native support for iOS and macOS (including adaptive two-column master-detail split layout and keyboard shortcuts on wide macOS windows)
-- **Emergency Panic Wipe**: Available in Settings; in Stealth Mode (and 1.x upgrades until changed), triple-tapping the top header bar opens a confirmation alert before wiping all local keys, history, media, wallet data, and active state
-- **Performance Optimizations**: LZ4 message compression, adaptive battery modes, and optimized networking
+This repository was not built with Xcode in the environment that prepared the change. Use a Mac with Xcode 16 or newer (iOS 17 SDK).
 
-## [Technical Architecture](https://deepwiki.com/permissionlesstech/bitchat)
+1. Install Xcode and open the project:
 
-BitChat uses a **hybrid messaging architecture** with two complementary transport layers:
+   ```bash
+   git clone <your hearthside repo>
+   cd hearthside
+   open bitchat.xcodeproj
+   ```
 
-### Bluetooth Mesh Network (Offline)
+   The Xcode project and the Swift module are still named `bitchat` on purpose.
 
-- **Local Communication**: Direct peer-to-peer within Bluetooth range
-- **Multi-hop Relay**: Messages route through nearby devices (max 7 hops)
-- **No Internet Required**: Works completely offline in disaster scenarios
-- **Noise Protocol Encryption**: End-to-end encryption with forward secrecy for live sessions, and one-time prekey bundles for forward-secret store-and-forward courier mail (falling back to static Noise X when no prekey bundle is cached — see the whitepaper)
-- **Binary Protocol**: Compact packet format optimized for Bluetooth LE constraints
-- **Automatic Discovery**: Peer discovery and connection management
-- **Adaptive Power**: Battery-optimized duty cycling
+2. Create a local signing config and put your Apple Developer Team ID in it (the 10-character id from [developer.apple.com/account](https://developer.apple.com/account) → Membership):
 
-### Nostr Protocol (Internet)
+   ```bash
+   cp Configs/Local.xcconfig.example Configs/Local.xcconfig
+   ```
 
-- **Global Reach**: Connect with users worldwide via internet relays
-- **Location Channels**: Geographic chat rooms using geohash coordinates
-- **340+ Relay Network**: Distributed across the globe for reliability (`relays/online_relays_gps.csv`)
-- **Encrypted Private Envelopes**: Standard NIP-17 / NIP-44 v2 / NIP-59 gift-wrapped private messages over Nostr relays, with backward-compatible support for BitChat's legacy `v2:` XChaCha20-Poly1305 envelopes
-- **Ephemeral Keys**: Fresh cryptographic identity per geohash area
+   Edit `Configs/Local.xcconfig`:
 
-BitChat supports **both** standard **NIP-17 / NIP-44 v2 / NIP-59** encrypted
-envelopes (for interoperability with standard Nostr clients and linked-device
-self-copies) and BitChat's legacy `v2:`-prefixed XChaCha20-Poly1305 format
-inside kind-1059 events for backward compatibility with older BitChat clients.
+   ```
+   DEVELOPMENT_TEAM = YOURTEAMID
+   PRODUCT_BUNDLE_IDENTIFIER = app.hearthside.YOURTEAMID
+   APP_GROUP_ID = group.app.hearthside.YOURTEAMID
+   PUSH_KEYCHAIN_GROUP = app.hearthside.YOURTEAMID.push
+   ```
 
-### Channel Types
+   `YOURTEAMID` must match `DEVELOPMENT_TEAM`. Register that bundle id, the app group, and the keychain group for your team. Tracked entitlement files already use `$(APP_GROUP_ID)` and `$(PUSH_KEYCHAIN_GROUP)`.
 
-#### `mesh #bluetooth`
+3. In Xcode, select the scheme **bitchat (iOS)**, choose your iPhone as the run destination, and press Run. The home screen name is Hearthside. The first launch asks you to pick a nickname. Then use **Create a family** and **Invite someone**.
 
-- **Transport**: Bluetooth Low Energy mesh network
-- **Scope**: Local devices within multi-hop range
-- **Internet**: Not required
-- **Use Case**: Offline communication, protests, disasters, remote areas
+4. Trust the developer certificate on the phone if iOS blocks the first install (Settings → General → VPN & Device Management).
 
-#### Location Channels (`building #dr5rsj7g`, `block #dr5rsj7`, `neighborhood #dr5rsj`, `region #dr`)
+A signed Release build uses the same local config, because `Configs/Release.xcconfig` optionally includes `Local.xcconfig`. The committed bundle id `app.hearthside` is only a placeholder.
 
-- **Transport**: Nostr protocol over internet
-- **Scope**: Geographic areas defined by geohash precision
-  - `building` (8 chars): Building/venue level
-  - `block` (7 chars): City block level
-  - `neighborhood` (6 chars): District/neighborhood
-  - `city` (5 chars): City level
-  - `province` (4 chars): State/province
-  - `region` (2 chars): Country/large region
-- **Internet**: Required (connects to Nostr relays)
-- **Use Case**: Location-based community chat, local events, regional discussions
+### Checks that do not need a device
 
-### Direct Message Routing
-
-Private messages use **intelligent transport selection**:
-
-1. **Bluetooth First** (preferred when available)
-
-   - Direct connection with established Noise session
-   - Fastest and most private option
-
-2. **Nostr Fallback** (when Bluetooth unavailable)
-
-   - Uses recipient's Nostr public key
-   - Standard NIP-17 / NIP-44 v2 / NIP-59 gift-wrapped encrypted envelopes (with backward-compatible legacy `v2:` XChaCha20-Poly1305 interoperability)
-   - Routes through global relay network (over Tor by default)
-
-3. **Smart Queuing** (when neither available)
-   - Messages queued until transport becomes available
-   - Automatic delivery when connection established
-
-For detailed protocol documentation, see the [Technical Whitepaper](WHITEPAPER.md).
-
-## Setup
-
-### Option 1: Using Xcode
+The archive, the gap check, and the catch-up exchange are a small library so they can be tested without Xcode or the Tor stack:
 
 ```bash
-open bitchat.xcodeproj
+cd localPackages/HearthsideArchive
+swift test
 ```
 
-For a signed device build, create your ignored local configuration and replace
-the example team ID with your Apple Developer Team ID:
+That suite was run here (Swift 6.2.3 on Linux): 8 tests, all passed, including two archives exchanging a text message and a file until their manifests match, sealed storage that does not contain the plaintext, and panic-style wipe.
+
+The full app `swift test` at the repository root needs a Mac. The Tor package imports Apple's Network framework, which this Linux environment does not have, and there is no Xcode here, so the iOS app itself was not compiled or launched. An unsigned Mac build, when Xcode is available:
 
 ```bash
-cp Configs/Local.xcconfig.example Configs/Local.xcconfig
-```
-
-`Local.xcconfig.example` configures `DEVELOPMENT_TEAM`, `PRODUCT_BUNDLE_IDENTIFIER`, `APP_GROUP_ID`, and `PUSH_KEYCHAIN_GROUP` from that team ID. The entitlement files already reference these build settings (`$(APP_GROUP_ID)` and `$(PUSH_KEYCHAIN_GROUP)`), so tracked project or entitlement files do not need to be edited.
-
-Useful command-line checks from the repository root:
-
-```bash
-# macOS Debug build without signing
 xcodebuild -project bitchat.xcodeproj -scheme "bitchat (macOS)" \
   -configuration Debug CODE_SIGNING_ALLOWED=NO build
-
-# Full SwiftPM test suite
-swift test
-
-# iOS simulator tests
-xcodebuild -project bitchat.xcodeproj -scheme "bitchat (iOS)" \
-  -sdk iphonesimulator \
-  -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
 
-If `iPhone 17` is unavailable, choose an installed simulator from:
+## Layout note
 
-```bash
-xcodebuild -showdestinations -project bitchat.xcodeproj -scheme "bitchat (iOS)"
-```
+User-facing English copy was updated for the family app. Other languages still carry upstream wording except where the product name itself was replaced. New Hearthside-only strings are English in every locale until a translation pass.
 
-### Option 2: Using `just`
-
-```bash
-brew install just
-just check
-just run
-```
-
-`just build` and `just run` use the current `bitchat (macOS)` scheme and keep
-Xcode output in the ignored `.DerivedData/` directory. They never patch source,
-project, configuration, or entitlement files.
-
-`just clean` removes only `.DerivedData/` and `.build/`. It does not invoke Git
-or restore tracked files, so uncommitted work is preserved. `just test` runs the
-SwiftPM suite and `just test-ios` runs the iPhone 17 simulator suite.
-
-## Localization
-
-- App localizations live in `bitchat/Localizable.xcstrings` (61 locales). At runtime, plain strings ship compressed in `bitchat/Resources/Localizations.zlib`, CLDR plural/substitution entries ship in `bitchat/Resources/LocalizablePlurals.xcstrings`, and system permission prompts ship in `bitchat/Resources/InfoPlist.xcstrings`.
-- Share extension strings live in `bitchatShareExtension/Localization/Localizable.xcstrings` (61 locales), and Notification Service Extension strings live in `bitchatNotificationServiceExtension/Localization/Localizable.xcstrings` (61 locales).
-- Prefer keys that describe intent (`app_info.features.offline.title`) and reuse existing ones where possible. After editing `bitchat/Localizable.xcstrings`, regenerate the compressed and plural catalogs with `python3 scripts/compress_localizations.py --input bitchat/Localizable.xcstrings --zlib-out bitchat/Resources/Localizations.zlib --plurals-out bitchat/Resources/LocalizablePlurals.xcstrings` and verify 61-locale parity with `swift test --filter LocalizationCoverageTests`.
-- Run `xcodebuild -project bitchat.xcodeproj -scheme "bitchat (macOS)" -configuration Debug CODE_SIGNING_ALLOWED=NO build` to compile-check any localization updates.
+Internal module names were not renamed. A future merge from bitchat should mostly be a normal merge of `bitchat/` rather than a rename across the tree.

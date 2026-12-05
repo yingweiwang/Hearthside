@@ -697,6 +697,7 @@ final class BlossomMediaService {
         guard safeHash.count == 64 else { return nil }
         guard allowDiskCache, PrivacyModeSettings.shouldPersistPrivateHistory(in: defaults) else {
             ephemeralPlaintextCache.store(plaintext, for: safeHash)
+            FamilyArchiveService.shared.attachPlaintext(plaintext, plainSHA256: safeHash)
             return nil
         }
         guard let target = expectedDecryptedFileURL(for: descriptor, createDirectory: true) else { return nil }
@@ -709,6 +710,7 @@ final class BlossomMediaService {
             try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: target.path)
             #endif
             enforceEncryptedMediaCacheCap(in: dir, preserving: target)
+            FamilyArchiveService.shared.attachPlaintext(plaintext, plainSHA256: safeHash)
             return target
         } catch {
             return nil

@@ -272,6 +272,62 @@ final class ChatMediaTransferCoordinator {
     }
     #endif
 
+    /// Sends a document into the open family or private chat. The bytes are
+    /// encrypted before they leave the device. See `FamilyDocumentPolicy` for
+    /// the offline-mesh limitation.
+    func sendDocument(at url: URL, destination: MediaDestination? = nil) {
+        let target: MediaDestination
+        if let destination {
+            target = destination
+        } else if let peerID = context.selectedPrivateChatPeer {
+            target = .privateChat(peerID)
+        } else {
+            context.addSystemMessage(
+                String(localized: "hearthside.document.unavailable", defaultValue: "Documents can be shared in a family or private chat.", comment: "Shown when a document is picked outside a family or private chat")
+            )
+            return
+        }
+        guard target.allowsDocuments else {
+            context.addSystemMessage(
+                String(localized: "hearthside.document.unavailable", defaultValue: "Documents can be shared in a family or private chat.", comment: "Shown when a document is picked outside a family or private chat")
+            )
+            return
+        }
+        let accessed = url.startAccessingSecurityScopedResource()
+        defer { if accessed { url.stopAccessingSecurityScopedResource() } }
+        let data: Data
+        do {
+            data = try Data(contentsOf: url)
+        } catch {
+            context.addSystemMessage(
+                String(localized: "hearthside.document.unreadable", defaultValue: "That document could not be read.", comment: "Shown when a picked document cannot be read")
+            )
+            return
+        }
+        guard !data.isEmpty, data.count <= FamilyDocumentPolicy.maxBytes else {
+            context.addSystemMessage(
+                String(localized: "hearthside.document.too_large", defaultValue: "That document is too large to send.", comment: "Shown when a document exceeds the family attachment size limit")
+            )
+            return
+        }
+        let fileName = FamilyDocumentPolicy.sanitizedFileName(url.lastPathComponent)
+        let mime = FamilyDocumentPolicy.mimeType(for: fileName)
+        let packet = BitchatFilePacket(
+            fileName: fileName,
+            fileSize: UInt64(data.count),
+            mimeType: mime,
+            content: data
+        )
+        guard packet.canEncode else {
+            context.addSystemMessage(
+                String(localized: "hearthside.document.too_large", defaultValue: "That document is too large to send.", comment: "Shown when a document exceeds the family attachment size limit")
+            )
+            return
+        }
+        let prefix = mime.hasPrefix("image/") ? MimeType.Category.image.messagePrefix : MimeType.Category.file.messagePrefix
+        enqueuePreparedPacket(packet, placeholder: "\(prefix)\(fileName)", targetPeer: target.targetPeer)
+    }
+
     func sendImage(from sourceURL: URL, destination: MediaDestination? = nil, cleanup: (@Sendable () -> Void)? = nil) {
         let prepareImagePacket = self.prepareImagePacket
         prepareAndSendImage(logContext: "Image send preparation", destination: destination, cleanup: cleanup) {
@@ -325,7 +381,12 @@ final class ChatMediaTransferCoordinator {
                         purgeImageCache(prepared.outputURL)
                         return
                     }
-                    self.enqueuePreparedImage(prepared, targetPeer: targetPeer)
+                    self.enqueuePreparedPacket(
+                        prepared.packet,
+                        placeholder: "\(MimeType.Category.image.messagePrefix)\(prepared.outputURL.lastPathComponent)",
+                        targetPeer: targetPeer,
+                        cleanupURL: prepared.outputURL
+                    )
                 }
             } catch ChatMediaPreparationError.imageTooLarge(let size) {
                 SecureLogger.warning("Processed image exceeds size limit (\(size) bytes)", category: .media)
@@ -343,16 +404,21 @@ final class ChatMediaTransferCoordinator {
         }
     }
 
-    private func enqueuePreparedImage(_ prepared: ChatPreparedImage, targetPeer: PeerID?) {
+    private func enqueuePreparedPacket(
+        _ packet: BitchatFilePacket,
+        placeholder: String,
+        targetPeer: PeerID?,
+        cleanupURL: URL? = nil
+    ) {
         let privateMessageID = targetPeer.flatMap { peerID in
             PrivateMediaMessageIdentity.stableID(
-                for: prepared.packet,
+                for: packet,
                 senderPeerID: context.myPeerID,
                 recipientPeerID: peerID
             )
         }
         let message = enqueueMediaMessage(
-            content: "\(MimeType.Category.image.messagePrefix)\(prepared.outputURL.lastPathComponent)",
+            content: placeholder,
             targetPeer: targetPeer,
             messageID: privateMessageID
         )
@@ -361,13 +427,14 @@ final class ChatMediaTransferCoordinator {
         registerTransfer(transferId: transferId, messageID: messageID)
         if let peerID = targetPeer {
             beginPrivateMediaSend(
-                prepared.packet,
+                packet,
                 to: peerID,
                 transferId: transferId,
                 messageID: messageID
             )
         } else {
-            context.sendFileBroadcast(prepared.packet, transferId: transferId)
+            _ = cleanupURL
+            context.sendFileBroadcast(packet, transferId: transferId)
         }
     }
 
