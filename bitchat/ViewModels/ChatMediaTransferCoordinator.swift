@@ -304,7 +304,7 @@ final class ChatMediaTransferCoordinator {
             )
             return
         }
-        guard !data.isEmpty, data.count <= LocalNetworkService.shared.fileCap(for: target.targetPeer) else {
+        guard !data.isEmpty, data.count <= (target.targetPeer.map { LocalNetworkService.shared.fileCap(for: $0) } ?? FamilyDocumentPolicy.maxBytes) else {
             context.addSystemMessage(
                 String(localized: "hearthside.document.too_large", defaultValue: "That document is too large to send.", comment: "Shown when a document exceeds the family attachment size limit")
             )
